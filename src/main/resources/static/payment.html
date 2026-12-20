@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh toán - Hotel Booking</title>
+    <meta name="description" content="Thanh toán mô phỏng cho booking trên Hotel Booking.">
+    <meta name="theme-color" content="#0f766e">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css?v=11">
+    <link rel="stylesheet" href="/css/booking.css?v=11">
+</head>
+
+<body>
+    <header class="site-header" data-nav="account"></header>
+
+    <main id="main" class="page">
+        <div class="container">
+            <div class="page-head booking-head">
+                <div>
+                    <span class="eyebrow">Bước cuối cùng</span>
+                    <h1 class="page-title">Thanh toán đặt phòng</h1>
+                    <p class="section-sub">Kiểm tra thông tin và chọn phương thức thanh toán phù hợp.</p>
+                </div>
+            </div>
+
+            <div class="booking-layout">
+                <section class="card booking-card" aria-labelledby="methodTitle">
+                    <h2 class="card-title" id="methodTitle">Chọn phương thức thanh toán</h2>
+
+                    <div class="pay-methods" id="paymentMethod" role="radiogroup" aria-labelledby="methodTitle">
+                        <label class="pay-option">
+                            <input type="radio" name="paymentMethod" value="cash" checked>
+                            <span class="pay-icon" aria-hidden="true"><i class="fa-solid fa-hotel"></i></span>
+                            <span><strong>Thanh toán khi nhận phòng</strong><small>Thanh toán tại quầy lễ tân khách sạn</small></span>
+                        </label>
+                        <label class="pay-option">
+                            <input type="radio" name="paymentMethod" value="transfer">
+                            <span class="pay-icon" aria-hidden="true"><i class="fa-solid fa-building-columns"></i></span>
+                            <span><strong>Chuyển khoản ngân hàng</strong><small>Ghi nhận theo mã đặt phòng</small></span>
+                        </label>
+                        <label class="pay-option">
+                            <input type="radio" name="paymentMethod" value="card">
+                            <span class="pay-icon" aria-hidden="true"><i class="fa-regular fa-credit-card"></i></span>
+                            <span><strong>Thẻ ngân hàng</strong><small>Không nhập số thẻ, chỉ ghi nhận phương thức</small></span>
+                        </label>
+                    </div>
+
+                    <div class="transfer-box" id="transferInfo" hidden>
+                        <h3>Thông tin chuyển khoản</h3>
+                        <p>Nội dung tham chiếu: <code id="transferContent">BOOKING</code></p>
+                        <div class="alert alert-warning">
+                            <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                            <span>Đây là luồng thanh toán mô phỏng của đồ án. Hệ thống không cung cấp số tài khoản nhận tiền, vui lòng không chuyển tiền thật.</span>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-success pay-status" id="methodNote">
+                        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                        <span id="methodNoteText">Bạn thanh toán trực tiếp tại khách sạn khi nhận phòng.</span>
+                    </div>
+
+                    <div id="payMessage" class="booking-message" role="alert"></div>
+
+                    <button type="button" class="btn btn-primary btn-lg btn-block confirm-button" id="payBtn">
+                        Xác nhận thanh toán <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </button>
+                </section>
+
+                <aside class="card summary-card" aria-labelledby="orderTitle">
+                    <h2 class="card-title" id="orderTitle">Thông tin đơn hàng</h2>
+
+                    <div class="summary-hotel">
+                        <div class="summary-thumb">
+                            <img id="payHotelImg" alt="" width="140" height="104">
+                            <span class="media-note">Ảnh minh họa</span>
+                        </div>
+                        <div>
+                            <h3 id="payHotelName">Đang tải...</h3>
+                            <p class="summary-room" id="payRoom"></p>
+                        </div>
+                    </div>
+
+                    <dl class="summary-rows">
+                        <div class="kv-row"><dt>Mã đặt phòng</dt><dd id="pBookingId">--</dd></div>
+                        <div class="kv-row"><dt>Ngày nhận, trả</dt><dd id="payDates">--</dd></div>
+                        <div class="kv-row"><dt>Giá / đêm</dt><dd id="payPrice">--</dd></div>
+                        <div class="kv-row"><dt>Trạng thái thanh toán</dt><dd id="payState">--</dd></div>
+                    </dl>
+
+                    <div class="summary-total">
+                        <span>Tổng thanh toán</span>
+                        <strong id="payTotal">--</strong>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                        <span>Thanh toán mô phỏng: hệ thống chỉ ghi nhận trạng thái, không trừ tiền thật.</span>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer"></footer>
+
+    <script src="/js/ui.js?v=11"></script>
+    <script src="/js/auth.js?v=11"></script>
+    <script src="/js/payment.js?v=11"></script>
+</body>
+
+</html>

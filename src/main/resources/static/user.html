@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tài khoản - Hotel Booking</title>
+    <meta name="description" content="Quản lý thông tin tài khoản, khách sạn yêu thích và lịch sử đặt phòng.">
+    <meta name="theme-color" content="#0f766e">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css?v=11">
+    <link rel="stylesheet" href="/css/user.css?v=11">
+</head>
+
+<body>
+    <header class="site-header" data-nav="account"></header>
+
+    <main id="main" class="page">
+        <div class="container">
+            <div class="page-head">
+                <div>
+                    <span class="eyebrow">Không gian của bạn</span>
+                    <h1 class="page-title">Tài khoản của tôi</h1>
+                    <p class="section-sub">Quản lý thông tin, khách sạn yêu thích và các chuyến đi đã đặt.</p>
+                </div>
+                <span class="badge badge-brand" id="memberBadge">Thành viên Hotel Booking</span>
+            </div>
+
+            <div class="account-layout">
+                <aside class="card account-nav" aria-label="Mục tài khoản">
+                    <div class="account-id">
+                        <span class="avatar lg" id="profileAvatar" aria-hidden="true">--</span>
+                        <div>
+                            <strong id="profileName">Đang tải...</strong>
+                            <span id="profileEmail">--</span>
+                        </div>
+                    </div>
+                    <nav class="account-menu" aria-label="Mục tài khoản">
+                        <div class="account-tabs" role="tablist" aria-orientation="vertical">
+                            <button type="button" class="user-tab active" data-tab="profile" role="tab" aria-selected="true" aria-controls="tab-profile"><i class="fa-regular fa-user" aria-hidden="true"></i><span>Thông tin cá nhân</span></button>
+                            <button type="button" class="user-tab" data-tab="favorites" role="tab" aria-selected="false" aria-controls="tab-favorites"><i class="fa-regular fa-heart" aria-hidden="true"></i><span>Khách sạn yêu thích</span><span id="favoriteCount" class="tab-count">0</span></button>
+                            <button type="button" class="user-tab" data-tab="history" role="tab" aria-selected="false" aria-controls="tab-history"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i><span>Lịch sử đặt phòng</span><span id="historyCount" class="tab-count">0</span></button>
+                            <button type="button" class="user-tab" data-tab="reviews" role="tab" aria-selected="false" aria-controls="tab-reviews"><i class="fa-regular fa-star" aria-hidden="true"></i><span>Đánh giá và góp ý</span></button>
+                        </div>
+                        <a class="user-tab" href="/login.html?forgot=1"><i class="fa-solid fa-key" aria-hidden="true"></i><span>Đặt lại mật khẩu (OTP)</span></a>
+                    </nav>
+                </aside>
+
+                <div class="account-main">
+                    <section id="tab-profile" class="card user-tab-panel active" role="tabpanel" aria-labelledby="profileTitle">
+                        <div class="panel-head">
+                            <h2 class="card-title" id="profileTitle">Thông tin cá nhân</h2>
+                        </div>
+                        <div class="profile-hero">
+                            <span class="profile-avatar" id="profileAvatarLg" aria-hidden="true">--</span>
+                            <div>
+                                <h3 id="infoNameBig">--</h3>
+                                <span class="badge badge-success" id="infoRoleBadge">Khách hàng</span>
+                            </div>
+                        </div>
+                        <div class="profile-grid">
+                            <div class="field"><label for="infoName">Họ và tên</label><input id="infoName" type="text" readonly value="--"></div>
+                            <div class="field"><label for="infoEmail">Email</label><input id="infoEmail" type="email" readonly value="--"></div>
+                            <div class="field"><label for="infoId">Mã người dùng</label><input id="infoId" type="text" readonly value="--"></div>
+                            <div class="field"><label for="infoRole">Vai trò</label><input id="infoRole" type="text" readonly value="--"></div>
+                        </div>
+                        <div class="alert alert-info profile-note">
+                            <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                            <span>Thông tin được lấy từ tài khoản đăng nhập và chỉ để xem. Để đổi mật khẩu, dùng mục Đặt lại mật khẩu (OTP).</span>
+                        </div>
+                    </section>
+
+                    <section id="tab-favorites" class="card user-tab-panel" role="tabpanel" aria-labelledby="favTitle">
+                        <div class="panel-head">
+                            <div>
+                                <h2 class="card-title" id="favTitle">Khách sạn yêu thích</h2>
+                                <p class="section-sub">Lưu trên trình duyệt này theo tài khoản của bạn.</p>
+                            </div>
+                            <a class="btn btn-outline btn-sm" href="/search.html">Tìm thêm</a>
+                        </div>
+                        <div id="favoriteList" class="hotel-grid fav-grid"></div>
+                    </section>
+
+                    <section id="tab-history" class="card user-tab-panel" role="tabpanel" aria-labelledby="historyTitle">
+                        <div class="panel-head">
+                            <div>
+                                <h2 class="card-title" id="historyTitle">Lịch sử đặt phòng</h2>
+                                <p class="section-sub">Theo dõi, thanh toán và hủy đặt phòng ngay trong tài khoản.</p>
+                            </div>
+                            <button type="button" class="btn btn-outline btn-sm" id="refreshHistory"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Làm mới</button>
+                        </div>
+
+                        <div class="history-toolbar">
+                            <div class="chip-row" id="historyChips" role="group" aria-label="Lọc nhanh">
+                                <button type="button" class="chip active" data-status="" data-payment="">Tất cả <span id="chipAll"></span></button>
+                                <button type="button" class="chip" data-status="confirmed" data-payment="">Đã xác nhận</button>
+                                <button type="button" class="chip" data-status="confirmed" data-payment="unpaid">Chờ thanh toán</button>
+                                <button type="button" class="chip" data-status="cancelled" data-payment="">Đã hủy</button>
+                            </div>
+                            <div class="history-filters">
+                                <label class="sr-only" for="historyStatusFilter">Trạng thái</label>
+                                <select id="historyStatusFilter" class="input">
+                                    <option value="">Mọi trạng thái</option>
+                                    <option value="confirmed">Đã xác nhận</option>
+                                    <option value="cancelled">Đã hủy</option>
+                                    <option value="completed">Hoàn tất</option>
+                                </select>
+                                <label class="sr-only" for="historyPaymentFilter">Thanh toán</label>
+                                <select id="historyPaymentFilter" class="input">
+                                    <option value="">Mọi thanh toán</option>
+                                    <option value="paid">Đã thanh toán</option>
+                                    <option value="unpaid">Chưa thanh toán</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div id="userBookingList"></div>
+                        <div id="userHistoryPagination" class="pagination"></div>
+                    </section>
+
+                    <section id="tab-reviews" class="card user-tab-panel" role="tabpanel" aria-labelledby="reviewsTitle">
+                        <div class="panel-head">
+                            <div>
+                                <h2 class="card-title" id="reviewsTitle">Đánh giá và góp ý</h2>
+                                <p class="section-sub">Các khách sạn bạn đã đặt. Đánh giá và góp ý được gửi tại trang chi tiết khách sạn.</p>
+                            </div>
+                        </div>
+                        <div id="reviewHotels" class="review-hotels"></div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer"></footer>
+
+    <script src="/js/ui.js?v=11"></script>
+    <script src="/js/auth.js?v=11"></script>
+    <script src="/js/user.js?v=11"></script>
+</body>
+
+</html>

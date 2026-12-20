@@ -1,0 +1,50 @@
+# Lệnh Redis theo đúng mẫu khóa ứng dụng dùng (RedisService). Chạy từng dòng trong redis-cli hoặc RedisInsight Workbench:
+#   grep -v '^#' 02_redis_commands.txt | redis-cli -p 6379 -n 15     (bỏ dòng chú thích; database 15 để không đụng database 0 của ứng dụng)
+# Không dùng KEYS * / FLUSHALL; duyệt khóa bằng SCAN.
+
+# ---- 1. Cache kết quả tìm kiếm (String + TTL 300 giây) ----
+SET "cache:hotels:search:đà nẵng|4|1000000|" "[{\"hotelId\":\"H01\",\"minPrice\":800000}]" EX 300
+GET "cache:hotels:search:đà nẵng|4|1000000|"
+TTL "cache:hotels:search:đà nẵng|4|1000000|"
+SET "cache:hotels:search:hà nội|0||" "[]" EX 300
+# admin sửa dữ liệu: tìm và xóa mọi khóa cache bằng SCAN (không chặn server như KEYS)
+SCAN 0 MATCH cache:hotels:* COUNT 200
+DEL "cache:hotels:search:đà nẵng|4|1000000|" "cache:hotels:search:hà nội|0||"
+EXISTS "cache:hotels:search:đà nẵng|4|1000000|"
+
+# ---- 2. Bảng xếp hạng khách sạn (Sorted Set) ----
+ZINCRBY leaderboard:hotels 1 H01
+ZINCRBY leaderboard:hotels 1 H01
+ZINCRBY leaderboard:hotels 1 H01
+ZINCRBY leaderboard:hotels 1 H02
+ZINCRBY leaderboard:hotels 1 H03
+ZINCRBY leaderboard:hotels 1 H03
+ZREVRANGE leaderboard:hotels 0 2 WITHSCORES
+ZSCORE leaderboard:hotels H03
+ZREVRANK leaderboard:hotels H02
+# hủy booking: trừ điểm; về 0 thì xóa phần tử
+ZINCRBY leaderboard:hotels -1 H02
+ZREM leaderboard:hotels H02
+ZCARD leaderboard:hotels
+TTL leaderboard:hotels
+
+# ---- 3. OTP đặt lại mật khẩu (String + TTL, bộ đếm số lần thử) ----
+SET otp:reset:an.demo@example.test 482915 EX 300
+TTL otp:reset:an.demo@example.test
+INCR otp:reset:attempts:an.demo@example.test
+EXPIRE otp:reset:attempts:an.demo@example.test 300
+GET otp:reset:an.demo@example.test
+# xác minh đúng: OTP chỉ dùng một lần
+DEL otp:reset:an.demo@example.test otp:reset:attempts:an.demo@example.test
+GET otp:reset:an.demo@example.test
+
+# ---- 4. Hết hạn tự động ----
+SET otp:demo.expire@example.test 111111 EX 2
+PTTL otp:demo.expire@example.test
+PERSIST otp:demo.expire@example.test
+TTL otp:demo.expire@example.test
+EXPIRE otp:demo.expire@example.test 1
+
+# ---- 5. Thông tin kiểu dữ liệu ----
+TYPE leaderboard:hotels
+DBSIZE

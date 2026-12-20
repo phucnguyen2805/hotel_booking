@@ -1,0 +1,646 @@
+.hotel-page {
+  padding-top: var(--s-8);
+}
+
+.hotel-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-5);
+  margin-bottom: var(--s-5);
+}
+
+.hotel-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: var(--s-2);
+  font-size: var(--fs-label);
+  color: var(--c-text-2);
+}
+
+.hotel-meta .fa-location-dot {
+  color: #e0484f;
+}
+
+.hotel-meta .dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--c-border-strong);
+}
+
+#favBtn.is-favorite {
+  border-color: #f2c4c4;
+  color: #d33a42;
+}
+
+/* Thư viện ảnh: một ảnh lớn và lưới 2x2 */
+.gallery {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: repeat(2, 156px);
+  gap: 14px;
+  margin-bottom: var(--s-6);
+}
+
+.gallery > figure {
+  overflow: hidden;
+  margin: 0;
+  border-radius: 14px;
+  background: #dfe9e7;
+}
+
+.gallery .gallery-main {
+  grid-row: 1 / span 2;
+  border-radius: 18px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms var(--ease);
+}
+
+.gallery figure:hover img {
+  transform: scale(1.04);
+}
+
+.gallery[data-count="1"] {
+  grid-template-columns: 1fr;
+}
+
+.gallery[data-count="2"],
+.gallery[data-count="3"] {
+  grid-template-columns: 2fr 1fr;
+}
+
+.gallery[data-count="4"] figure:nth-child(4) {
+  grid-column: span 2;
+}
+
+.gallery-note {
+  left: 16px;
+  bottom: 16px;
+  z-index: 1;
+}
+
+.detail-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  margin-bottom: var(--s-6);
+}
+
+.tab-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tab-pills a {
+  padding: 9px 16px;
+  border: 1px solid var(--c-border-strong);
+  border-radius: var(--r-pill);
+  background: var(--c-surface);
+  color: var(--c-text);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  transition: all var(--t-fast) var(--ease);
+}
+
+.tab-pills a:hover {
+  border-color: var(--c-primary);
+  color: var(--c-primary);
+}
+
+.tab-pills a.active {
+  border-color: #9fd9cd;
+  background: var(--c-primary-light);
+  color: var(--c-primary-hover);
+}
+
+.from-price {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  color: var(--c-text-2);
+  font-size: var(--fs-label);
+}
+
+.from-price strong {
+  color: var(--c-primary-hover);
+  font-size: 1.65rem;
+  font-weight: var(--fw-heavy);
+  letter-spacing: -0.02em;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  align-items: start;
+  gap: var(--s-8);
+  margin-bottom: var(--s-10);
+}
+
+.overview-text {
+  margin-top: var(--s-3);
+  color: var(--c-text-2);
+  font-size: var(--fs-body-lg);
+  line-height: 1.75;
+}
+
+.info-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: var(--s-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.info-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid var(--c-border);
+  border-radius: 12px;
+  background: var(--c-surface);
+  font-size: var(--fs-label);
+}
+
+.info-list i {
+  color: var(--c-primary);
+}
+
+.availability-card {
+  position: sticky;
+  top: calc(var(--header-h) + 20px);
+  padding: var(--s-6);
+}
+
+.availability-card h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: var(--s-4);
+  font-size: 1.1rem;
+  font-weight: var(--fw-bold);
+}
+
+.availability-card h2 i {
+  color: var(--c-primary);
+}
+
+.avail-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-3);
+  margin-bottom: var(--s-4);
+}
+
+.avail-message {
+  margin-top: var(--s-3);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+}
+
+.avail-message:empty {
+  display: none;
+}
+
+.avail-message.success {
+  color: var(--c-success);
+}
+
+.avail-message.error {
+  color: var(--c-danger-text);
+}
+
+/* Phòng */
+.rooms-section,
+.reviews-section {
+  margin-bottom: var(--s-10);
+}
+
+.room-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.room-card {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--s-6);
+  padding: 14px var(--s-6) 14px 14px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-card);
+  background: var(--c-surface);
+  box-shadow: var(--sh-xs);
+  transition: transform var(--t-base) var(--ease), box-shadow var(--t-base) var(--ease), border-color var(--t-base) var(--ease);
+}
+
+.room-card:hover {
+  transform: translateY(-2px);
+  border-color: #cfe4df;
+  box-shadow: var(--sh-md);
+}
+
+.room-thumb {
+  width: 150px;
+  height: 100px;
+  border-radius: 12px;
+  object-fit: cover;
+  background: #dfe9e7;
+}
+
+.room-main h3 {
+  font-size: 1.1rem;
+  font-weight: var(--fw-bold);
+}
+
+.room-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 8px;
+  font-size: var(--fs-label);
+  color: var(--c-text-2);
+}
+
+.room-price {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  min-width: 150px;
+}
+
+.room-price strong {
+  font-size: 1.25rem;
+  font-weight: var(--fw-heavy);
+  color: var(--c-primary-hover);
+  white-space: nowrap;
+}
+
+.room-price small {
+  margin-top: -6px;
+  color: var(--c-text-2);
+  font-size: var(--fs-caption);
+}
+
+.book-button {
+  min-width: 150px;
+}
+
+/* Đánh giá */
+.reviews-layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  align-items: start;
+  gap: var(--s-6);
+}
+
+.review-summary {
+  position: sticky;
+  top: calc(var(--header-h) + 20px);
+  padding: var(--s-6);
+  text-align: center;
+}
+
+.review-summary .score {
+  font-size: 3rem;
+  font-weight: var(--fw-heavy);
+  line-height: 1;
+  color: var(--c-primary-hover);
+}
+
+.review-summary .stars {
+  display: block;
+  margin: 8px 0 4px;
+  font-size: 1.1rem;
+}
+
+.review-summary p {
+  color: var(--c-text-2);
+  font-size: var(--fs-label);
+}
+
+.dist {
+  margin: var(--s-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dist li {
+  display: grid;
+  grid-template-columns: 42px 1fr 24px;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
+  font-size: var(--fs-caption);
+  color: var(--c-text-2);
+}
+
+.dist .bar {
+  height: 7px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #e8eeed;
+}
+
+.dist .bar span {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--c-primary);
+}
+
+.review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 520px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.review-card {
+  display: flex;
+  gap: 14px;
+  padding: var(--s-4) var(--s-5);
+  border: 1px solid var(--c-border);
+  border-radius: 14px;
+  background: var(--c-surface);
+}
+
+.review-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin-bottom: 4px;
+}
+
+.review-head time {
+  margin-left: auto;
+  font-size: var(--fs-caption);
+  color: var(--c-text-3);
+}
+
+.review-card p {
+  color: var(--c-text-2);
+  font-size: var(--fs-body);
+}
+
+.review-form {
+  margin-top: var(--s-5);
+  padding: var(--s-6);
+}
+
+.review-form .field {
+  margin-bottom: var(--s-5);
+}
+
+.form-hotel {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: var(--s-5);
+  margin-bottom: var(--s-5);
+  border-bottom: 1px solid var(--c-border);
+}
+
+.form-hotel img {
+  width: 120px;
+  height: 80px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.form-hotel strong {
+  display: block;
+  font-size: 1.1rem;
+}
+
+.form-hotel span {
+  font-size: var(--fs-label);
+  color: var(--c-text-2);
+}
+
+.star-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-4);
+}
+
+.star-picker {
+  display: flex;
+  gap: 4px;
+}
+
+.star-picker button {
+  padding: 2px 4px;
+  border: 0;
+  background: none;
+  color: #d9dfe2;
+  font-size: 1.85rem;
+  line-height: 1;
+  transition: transform var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+
+.star-picker button.on {
+  color: var(--c-star);
+}
+
+.star-picker button:hover {
+  transform: scale(1.15);
+}
+
+.star-row select {
+  width: auto;
+  min-height: 40px;
+  padding: 6px 38px 6px 12px;
+  font-size: var(--fs-label);
+}
+
+.login-hint {
+  margin-top: var(--s-4);
+  padding: var(--s-4) var(--s-5);
+  border: 1px dashed var(--c-border-strong);
+  border-radius: 14px;
+  color: var(--c-text-2);
+}
+
+.login-hint a {
+  font-weight: var(--fw-bold);
+}
+
+/* Góp ý */
+.feedback-card {
+  position: relative;
+  margin-bottom: var(--s-10);
+  padding: var(--s-6);
+}
+
+.anchor {
+  position: absolute;
+  top: -100px;
+}
+
+.feedback-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: var(--s-5);
+}
+
+.feedback-head h2 {
+  font-size: 1.2rem;
+  font-weight: var(--fw-bold);
+}
+
+.feedback-head p {
+  font-size: var(--fs-label);
+  color: var(--c-text-2);
+}
+
+.feature-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--c-primary-light);
+  color: var(--c-primary);
+}
+
+#feedbackBody .field {
+  margin-bottom: var(--s-4);
+}
+
+/* Trạng thái đã gửi */
+.sent-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-6) var(--s-4);
+  text-align: center;
+  animation: modalIn var(--t-reveal) var(--ease);
+}
+
+.sent-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: var(--s-2);
+  border-radius: 50%;
+  background: #dff5ec;
+  color: var(--c-success);
+  font-size: 1.5rem;
+}
+
+.sent-state h3 {
+  font-size: 1.3rem;
+  font-weight: var(--fw-heavy);
+}
+
+.sent-state p {
+  max-width: 420px;
+  margin-bottom: var(--s-3);
+  color: var(--c-text-2);
+}
+
+@media (max-width: 1024px) {
+  .detail-grid,
+  .reviews-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .availability-card,
+  .review-summary {
+    position: static;
+  }
+
+  .room-card {
+    grid-template-columns: 120px minmax(0, 1fr) auto;
+  }
+
+  .room-thumb {
+    width: 120px;
+    height: 90px;
+  }
+
+  .book-button {
+    grid-column: 2 / -1;
+    justify-self: end;
+  }
+}
+
+@media (max-width: 768px) {
+  .review-list { max-height: none; overflow: visible; padding-right: 0; }
+  .hotel-title-row,
+  .detail-tabs {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 200px 110px 110px;
+  }
+
+  .gallery .gallery-main {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .gallery[data-count] {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .avail-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .room-card {
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: var(--s-3) var(--s-4);
+    padding: 12px;
+  }
+
+  .room-thumb {
+    width: 96px;
+    height: 80px;
+  }
+
+  .room-price {
+    grid-column: 1 / -1;
+    grid-template-columns: auto auto 1fr;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .room-price small {
+    margin: 0;
+  }
+
+  .room-price .badge {
+    justify-self: end;
+  }
+
+  .book-button {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+}

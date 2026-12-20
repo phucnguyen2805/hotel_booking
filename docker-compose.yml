@@ -1,0 +1,75 @@
+# Môi trường thử nghiệm cô lập cho Hotel Booking.
+# Khởi động CSDL:        docker compose up -d dynamodb mongo redis
+# Khởi động thêm GUI:    docker compose --profile gui up -d
+# CSDL kiểm thử tích hợp: docker compose --profile test up -d dynamodb-test
+#
+# MongoDB được ánh xạ ra cổng 27018 để không xung đột với MongoDB cài sẵn trên máy (27017).
+
+name: hotel-booking
+
+services:
+  dynamodb:
+    image: amazon/dynamodb-local:2.6.1
+    command: "-jar DynamoDBLocal.jar -sharedDb -dbPath /home/dynamodblocal/data"
+    user: root
+    ports:
+      - "8000:8000"
+    volumes:
+      - dynamodb-data:/home/dynamodblocal/data
+
+  mongo:
+    image: mongo:7.0
+    ports:
+      - "27018:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+
+  # CSDL riêng cho kiểm thử tích hợp (in-memory, xóa sạch khi dừng container)
+  dynamodb-test:
+    image: amazon/dynamodb-local:2.6.1
+    command: "-jar DynamoDBLocal.jar -sharedDb -inMemory"
+    ports:
+      - "8001:8000"
+    profiles: ["test"]
+
+  # ---------- GUI Tool ----------
+  dynamodb-admin:
+    image: aaronshaf/dynamodb-admin:latest
+    environment:
+      DYNAMO_ENDPOINT: http://dynamodb:8000
+      AWS_REGION: us-east-1
+      AWS_ACCESS_KEY_ID: local
+      AWS_SECRET_ACCESS_KEY: local
+    ports:
+      - "8002:8001"
+    depends_on: [dynamodb]
+    profiles: ["gui"]
+
+  mongo-express:
+    image: mongo-express:1.0.2
+    environment:
+      ME_CONFIG_MONGODB_URL: mongodb://mongo:27017/
+      ME_CONFIG_BASICAUTH: "false"
+    ports:
+      - "8081:8081"
+    depends_on: [mongo]
+    profiles: ["gui"]
+
+  redisinsight:
+    image: redis/redisinsight:latest
+    ports:
+      - "5540:5540"
+    profiles: ["gui"]
+
+volumes:
+  dynamodb-data:
+  mongo-data:
+  redis-data:

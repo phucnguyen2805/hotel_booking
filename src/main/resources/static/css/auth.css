@@ -1,0 +1,293 @@
+.auth-page {
+  display: grid;
+  place-items: center;
+  min-height: calc(100vh - var(--header-h));
+  padding: 64px 24px;
+}
+
+.auth-shell {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  max-width: 1068px;
+  min-height: 678px;
+  overflow: hidden;
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-lg);
+  background: var(--c-surface);
+  box-shadow: var(--sh-lg);
+}
+
+/* Cột ảnh */
+
+.auth-visual {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 46px;
+  color: #fff;
+  background:
+    linear-gradient(180deg, rgba(7, 84, 79, 0.05) 30%, rgba(7, 64, 60, 0.78) 100%),
+    url("https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1100&q=75") center / cover no-repeat;
+}
+
+.auth-visual .kicker {
+  font-size: 0.72rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+.auth-visual h2 {
+  max-width: 330px;
+  margin: 6px 0 0;
+  color: #fff;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.25);
+  font-size: 2.45rem;
+  font-weight: var(--fw-heavy);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.auth-visual p {
+  max-width: 340px;
+  margin: 34px 0 20px;
+  font-size: 1rem;
+  line-height: 1.75;
+  opacity: 0.92;
+}
+
+.auth-visual .media-note {
+  top: 16px;
+  right: 16px;
+  bottom: auto;
+  left: auto;
+}
+
+/* Cột biểu mẫu */
+
+.auth-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 56px 64px;
+}
+
+.auth-view {
+  width: 100%;
+  max-width: 404px;
+  margin: 0 auto;
+}
+
+.auth-view .eyebrow.pill {
+  display: block;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.auth-view h1 {
+  margin: 0;
+  font-size: 1.85rem;
+  font-weight: var(--fw-heavy);
+  letter-spacing: -0.02em;
+  color: var(--c-text);
+}
+
+.auth-lead {
+  margin: 10px 0 30px;
+  color: var(--c-text-2);
+}
+
+.auth-form {
+  display: grid;
+  gap: 18px;
+}
+
+.auth-row-end {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -6px;
+}
+
+.text-link {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+  color: var(--c-primary);
+  cursor: pointer;
+}
+
+.text-link:hover {
+  color: var(--c-primary-hover);
+  text-decoration: underline;
+}
+
+.auth-button {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.auth-switch {
+  margin: 22px 0 0;
+  text-align: center;
+  font-size: var(--fs-label);
+  color: var(--c-text-2);
+}
+
+.auth-switch a,
+.auth-switch .text-link {
+  font-weight: var(--fw-bold);
+  color: var(--c-primary);
+}
+
+.auth-message:empty {
+  display: none;
+}
+
+#forgotMessage {
+  margin-top: 18px;
+}
+
+.sent-to {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: var(--r-input);
+  background: var(--c-surface-soft);
+  color: var(--c-text-2);
+  font-size: var(--fs-label);
+}
+
+.sent-to strong {
+  color: var(--c-text);
+  overflow-wrap: anywhere;
+}
+
+/* OTP: một ô nhập thật, hiển thị thành sáu ô */
+
+.otp-wrap {
+  position: relative;
+  height: 60px;
+}
+
+.otp-boxes {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 22px;
+  height: 100%;
+  pointer-events: none;
+}
+
+.otp-boxes span {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--c-border-strong);
+  border-radius: 14px;
+  background: var(--c-surface);
+  font-size: 1.5rem;
+  font-weight: var(--fw-bold);
+  color: var(--c-primary-dark);
+  box-shadow: var(--sh-xs);
+  transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+
+.otp-wrap input#otpCode {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: transparent;
+  caret-color: transparent;
+  opacity: 0;
+  cursor: text;
+}
+
+.otp-wrap.focused .otp-boxes span.active {
+  border-color: var(--c-primary);
+  box-shadow: var(--ring);
+}
+
+.otp-wrap.focused .otp-boxes span.filled {
+  border-color: #8fd3c5;
+}
+
+.resend-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: var(--fs-caption);
+  color: var(--c-text-2);
+}
+
+.text-link:disabled {
+  color: var(--c-text-3);
+  cursor: not-allowed;
+  text-decoration: none;
+}
+
+/* Responsive */
+
+@media (max-width: 1024px) {
+  .auth-shell {
+    grid-template-columns: 0.85fr 1fr;
+  }
+
+  .auth-panel {
+    padding: 48px 40px;
+  }
+
+  .auth-visual {
+    padding: 34px;
+  }
+
+  .auth-visual h2 {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .auth-page {
+    padding: 24px 16px 48px;
+    place-items: start center;
+  }
+
+  .auth-shell {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .auth-visual {
+    min-height: 200px;
+    padding: 26px;
+  }
+
+  .auth-visual h2 {
+    font-size: 1.6rem;
+    max-width: none;
+  }
+
+  .auth-visual p {
+    display: none;
+  }
+
+  .auth-panel {
+    padding: 32px 22px 36px;
+  }
+
+  .auth-view h1 {
+    font-size: 1.55rem;
+  }
+
+  .otp-boxes {
+    gap: 8px;
+  }
+}

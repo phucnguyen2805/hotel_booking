@@ -1,0 +1,402 @@
+.account-layout {
+  display: grid;
+  grid-template-columns: 292px minmax(0, 1fr);
+  gap: var(--s-6);
+  align-items: start;
+}
+
+/* Menu bên */
+
+.account-nav {
+  position: sticky;
+  top: calc(var(--header-h) + 20px);
+  padding: 24px 16px 18px;
+  border-radius: var(--r-lg);
+}
+
+.account-id {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 10px 20px;
+  border-bottom: 1px solid var(--c-border);
+}
+
+.account-id > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.account-id strong {
+  font-size: 1rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-id span:not(.avatar) {
+  font-size: var(--fs-caption);
+  color: var(--c-text-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-menu,
+.account-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.account-menu {
+  margin-top: 12px;
+}
+
+.user-tab {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 50px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: #3d505b;
+  font-size: 0.9375rem;
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+
+.user-tab i {
+  width: 18px;
+  color: var(--c-text-2);
+  text-align: center;
+}
+
+.user-tab:hover {
+  background: var(--c-primary-soft);
+  color: var(--c-primary);
+}
+
+.user-tab.active {
+  background: var(--g-primary);
+  color: #fff;
+  box-shadow: var(--sh-btn);
+}
+
+.user-tab.active i {
+  color: #fff;
+}
+
+.tab-count {
+  margin-left: auto;
+  min-width: 26px;
+  padding: 2px 8px;
+  border-radius: var(--r-pill);
+  background: var(--c-primary-light);
+  color: var(--c-primary-hover);
+  font-size: 0.75rem;
+  font-weight: var(--fw-bold);
+  text-align: center;
+}
+
+.user-tab.active .tab-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+/* Khung nội dung */
+
+.user-tab-panel {
+  display: none;
+  padding: 26px 26px 28px;
+  border-radius: var(--r-lg);
+}
+
+.user-tab-panel.active {
+  display: block;
+  animation: fadeUp var(--t-base) var(--ease);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.panel-head .section-sub {
+  margin-top: 4px;
+  font-size: var(--fs-label);
+}
+
+/* Thông tin cá nhân */
+
+.profile-hero {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding: 20px 0 24px;
+  border-top: 1px solid var(--c-border);
+  border-bottom: 1px solid var(--c-border);
+  margin-bottom: 24px;
+}
+
+.profile-avatar {
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: var(--c-primary-light);
+  color: var(--c-primary-hover);
+  font-size: 2rem;
+  font-weight: var(--fw-heavy);
+}
+
+.profile-hero h3 {
+  margin: 0 0 8px;
+  font-size: 1.6rem;
+  font-weight: var(--fw-bold);
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.profile-grid input[readonly] {
+  background: var(--c-surface-soft);
+  color: var(--c-text);
+  cursor: default;
+}
+
+.profile-note {
+  margin-top: 22px;
+}
+
+/* Yêu thích */
+
+.fav-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Lịch sử */
+
+.history-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.history-filters {
+  display: flex;
+  gap: 10px;
+}
+
+.history-filters .input {
+  width: auto;
+  min-height: 40px;
+  padding-top: 7px;
+  padding-bottom: 7px;
+  font-size: var(--fs-label);
+}
+
+.history-table th,
+.history-table td {
+  padding: 14px 12px;
+}
+
+.history-table td:nth-child(2) {
+  min-width: 150px;
+}
+
+.hotel-link {
+  display: block;
+  font-weight: var(--fw-semibold);
+  color: var(--c-text);
+}
+
+.hotel-link:hover {
+  color: var(--c-primary);
+  text-decoration: underline;
+}
+
+.history-table .badge {
+  margin-bottom: 4px;
+}
+
+.history-table td strong {
+  display: block;
+  font-weight: var(--fw-semibold);
+}
+
+.cell-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--fs-caption);
+  color: var(--c-text-2);
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.pay-text {
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+}
+
+.pay-paid {
+  color: var(--c-success);
+}
+
+.pay-refund {
+  color: #b45309;
+}
+
+.pay-unpaid {
+  color: var(--c-text-2);
+}
+
+.history-table .row-actions {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  min-width: 104px;
+}
+
+#userHistoryPagination {
+  margin-top: 18px;
+}
+
+/* Tab đánh giá */
+
+.review-hotels {
+  display: grid;
+  gap: 12px;
+}
+
+.review-hotel {
+  display: grid;
+  grid-template-columns: 96px 1fr auto;
+  gap: 16px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid var(--c-border);
+  border-radius: 14px;
+  transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+
+.review-hotel:hover {
+  border-color: #b7dcd5;
+  box-shadow: var(--sh-xs);
+}
+
+.review-hotel img {
+  width: 96px;
+  height: 72px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+/* Responsive */
+
+@media (max-width: 1024px) {
+  .account-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .account-nav {
+    position: static;
+    padding: 14px;
+  }
+
+  .account-id {
+    padding-bottom: 14px;
+  }
+
+  .account-tabs {
+    flex-direction: row;
+  }
+
+  .account-menu {
+    flex-direction: row;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .user-tab {
+    flex: none;
+    width: auto;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 768px) {
+  .user-tab-panel {
+    padding: 20px 16px;
+  }
+
+  .profile-grid,
+  .fav-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-hero {
+    gap: 16px;
+  }
+
+  .profile-avatar {
+    width: 72px;
+    height: 72px;
+    font-size: 1.4rem;
+  }
+
+  .review-hotel {
+    grid-template-columns: 72px 1fr;
+  }
+
+  .review-hotel img {
+    width: 72px;
+    height: 56px;
+  }
+
+  .review-hotel .row-actions {
+    grid-column: 1 / -1;
+  }
+
+  .history-filters {
+    width: 100%;
+  }
+
+  .history-filters .input {
+    flex: 1;
+  }
+}

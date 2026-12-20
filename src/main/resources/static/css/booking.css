@@ -1,0 +1,381 @@
+.booking-head {
+  margin-bottom: var(--s-6);
+}
+
+/* Thanh bước */
+
+.stepper {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  margin: 0 0 var(--s-8);
+  padding: 0;
+  list-style: none;
+}
+
+.stepper li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--fs-label);
+  color: var(--c-text-2);
+}
+
+.stepper li + li::before {
+  content: "";
+  width: 80px;
+  height: 2px;
+  margin: 0 16px;
+  border-radius: 2px;
+  background: var(--c-border);
+}
+
+.step-no {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #e9eeed;
+  color: var(--c-text-2);
+  font-weight: var(--fw-bold);
+  font-size: 0.8125rem;
+}
+
+.stepper li.active,
+.stepper li.done {
+  color: var(--c-primary);
+  font-weight: var(--fw-bold);
+}
+
+.stepper li.active .step-no,
+.stepper li.done .step-no {
+  background: var(--c-primary);
+  color: #fff;
+}
+
+.stepper li.done + li::before,
+.stepper li.active::before {
+  background: var(--c-primary);
+}
+
+/* Bố cục */
+
+.booking-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 494px;
+  gap: var(--s-6);
+  align-items: start;
+}
+
+.booking-card,
+.summary-card {
+  padding: 28px 26px;
+  border-radius: var(--r-lg);
+}
+
+.booking-card .card-title,
+.summary-card .card-title {
+  margin-bottom: var(--s-5);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 18px;
+}
+
+.account-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-input);
+  background: var(--c-surface-soft);
+}
+
+.account-box > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.account-box strong {
+  font-size: 1rem;
+}
+
+.account-box span:not(.avatar):not(.badge) {
+  color: var(--c-text-2);
+  font-size: var(--fs-label);
+  overflow-wrap: anywhere;
+}
+
+.booking-tip {
+  margin-top: var(--s-5);
+}
+
+.booking-message:empty {
+  display: none;
+}
+
+.booking-message {
+  margin-top: var(--s-4);
+}
+
+/* Tóm tắt */
+
+.summary-card {
+  position: sticky;
+  top: calc(var(--header-h) + 20px);
+}
+
+.summary-hotel {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 16px;
+  align-items: start;
+  padding-bottom: var(--s-4);
+  border-bottom: 1px solid var(--c-border);
+}
+
+.summary-thumb {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  aspect-ratio: 140 / 104;
+  background: var(--c-primary-soft);
+}
+
+.summary-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.summary-thumb .media-note {
+  left: 6px;
+  bottom: 6px;
+  font-size: 0.625rem;
+}
+
+.summary-hotel h3 {
+  margin: 0 0 6px;
+  font-size: 1.125rem;
+  font-weight: var(--fw-bold);
+}
+
+.summary-room {
+  margin: 6px 0 0;
+  color: var(--c-text-2);
+  font-size: var(--fs-label);
+}
+
+.summary-rows {
+  margin: var(--s-2) 0 0;
+}
+
+.summary-rows .kv-row {
+  padding: 8px 0;
+}
+
+.booking-head .section-sub {
+  margin-top: 8px;
+}
+
+.summary-rows dt {
+  color: var(--c-text-2);
+}
+
+.summary-rows dd {
+  margin: 0;
+  font-weight: var(--fw-semibold);
+  text-align: right;
+}
+
+.summary-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: var(--s-2) 0 var(--s-4);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--c-border);
+}
+
+.summary-total span {
+  font-size: 1.0625rem;
+  font-weight: var(--fw-bold);
+}
+
+.summary-total strong {
+  font-size: 1.75rem;
+  font-weight: var(--fw-heavy);
+  color: var(--c-primary);
+  white-space: nowrap;
+}
+
+.summary-card .back-button {
+  margin-top: 10px;
+}
+
+.summary-note {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: var(--fs-caption);
+  color: var(--c-text-2);
+}
+
+.result-sub {
+  margin-top: 4px !important;
+}
+
+/* Trang đặt phòng thành công */
+
+.result-card .result-details {
+  margin-top: var(--s-6);
+}
+
+/* Trang thanh toán */
+
+#payBtn {
+  margin-top: 22px;
+}
+
+.pay-methods {
+  display: grid;
+  gap: 12px;
+}
+
+.pay-option {
+  position: relative;
+  display: grid;
+  grid-template-columns: 22px 44px 1fr;
+  gap: 14px;
+  align-items: center;
+  padding: 16px 18px;
+  border: 1px solid var(--c-border-strong);
+  border-radius: 14px;
+  background: var(--c-surface);
+  cursor: pointer;
+  transition: border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+
+.pay-option:hover {
+  border-color: #9fd6cb;
+}
+
+.pay-option input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--c-primary);
+}
+
+.pay-option:has(input:checked) {
+  border-color: var(--c-primary);
+  background: var(--c-primary-soft);
+  box-shadow: 0 0 0 1px var(--c-primary) inset;
+}
+
+.pay-option:has(input:focus-visible) {
+  box-shadow: var(--ring);
+}
+
+.pay-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--c-primary-light);
+  color: var(--c-primary);
+  font-size: 1.1rem;
+}
+
+.pay-option strong {
+  display: block;
+  font-size: 1rem;
+}
+
+.pay-option small {
+  color: var(--c-text-2);
+  font-size: var(--fs-label);
+}
+
+.transfer-box {
+  margin-top: var(--s-5);
+  padding: 18px 20px;
+  border: 1px dashed #9fd6cb;
+  border-radius: 14px;
+  background: var(--c-surface-soft);
+}
+
+.transfer-box h3 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+}
+
+.transfer-box code {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #fff;
+  border: 1px solid var(--c-border);
+  font-weight: var(--fw-bold);
+  color: var(--c-primary-dark);
+}
+
+.pay-status {
+  margin-top: var(--s-5);
+}
+
+/* Responsive */
+
+@media (max-width: 1200px) {
+  .booking-layout {
+    grid-template-columns: minmax(0, 1fr) 420px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .booking-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-card {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-card,
+  .summary-card {
+    padding: 22px 18px;
+  }
+
+  .stepper li span:not(.step-no) {
+    display: none;
+  }
+
+  .stepper li.active span:not(.step-no) {
+    display: inline;
+  }
+
+  .stepper li + li::before {
+    width: 28px;
+    margin: 0 8px;
+  }
+
+  .summary-hotel {
+    grid-template-columns: 104px 1fr;
+  }
+
+  .summary-total strong {
+    font-size: 1.4rem;
+  }
+}

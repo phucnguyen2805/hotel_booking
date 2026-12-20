@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đặt phòng - Hotel Booking</title>
+    <meta name="description" content="Hoàn tất đặt phòng khách sạn trên Hotel Booking.">
+    <meta name="theme-color" content="#0f766e">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css?v=11">
+    <link rel="stylesheet" href="/css/booking.css?v=11">
+</head>
+
+<body>
+    <header class="site-header" data-nav="hotels"></header>
+
+    <main id="main" class="page">
+        <div class="container">
+            <div id="bookingArea">
+                <div class="page-head booking-head">
+                    <div>
+                        <span class="eyebrow">Đặt phòng trực tuyến</span>
+                        <h1 class="page-title">Hoàn tất đặt phòng của bạn</h1>
+                        <p class="section-sub">Kiểm tra ngày lưu trú và số khách, tổng tiền được hiển thị trước khi xác nhận.</p>
+                    </div>
+                </div>
+
+                <ol class="stepper" aria-label="Các bước đặt phòng">
+                    <li class="active" aria-current="step"><span class="step-no">1</span><span>Thông tin đặt phòng</span></li>
+                    <li><span class="step-no">2</span><span>Xác nhận</span></li>
+                    <li><span class="step-no">3</span><span>Thanh toán</span></li>
+                </ol>
+
+                <div class="booking-layout">
+                    <section class="card booking-card" aria-labelledby="stayTitle">
+                        <h2 class="card-title" id="stayTitle">Thông tin lưu trú</h2>
+
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="checkIn">Ngày nhận phòng</label>
+                                <div class="control">
+                                    <input type="date" id="checkIn" onchange="onStayChanged()">
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <label for="checkOut">Ngày trả phòng</label>
+                                <div class="control">
+                                    <input type="date" id="checkOut" onchange="onStayChanged()">
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <label for="nights">Số đêm lưu trú</label>
+                                <div class="control">
+                                    <i class="fa-regular fa-moon lead" aria-hidden="true"></i>
+                                    <select id="nights" onchange="onNightsChanged()">
+                                        <option value="1">1 đêm</option>
+                                        <option value="2" selected>2 đêm</option>
+                                        <option value="3">3 đêm</option>
+                                        <option value="4">4 đêm</option>
+                                        <option value="5">5 đêm</option>
+                                        <option value="6">6 đêm</option>
+                                        <option value="7">7 đêm</option>
+                                        <option value="10">10 đêm</option>
+                                        <option value="14">14 đêm</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <label for="guests">Số khách</label>
+                                <div class="control">
+                                    <i class="fa-regular fa-user lead" aria-hidden="true"></i>
+                                    <select id="guests">
+                                        <option value="1">1 người</option>
+                                        <option value="2" selected>2 người</option>
+                                    </select>
+                                </div>
+                                <span class="hint" id="guestHint"></span>
+                            </div>
+                        </div>
+
+                        <hr class="divider">
+
+                        <h2 class="card-title">Thông tin người đặt</h2>
+                        <div class="account-box">
+                            <span class="avatar" id="bookingAvatar" aria-hidden="true">--</span>
+                            <div>
+                                <strong id="bookingUser">--</strong>
+                                <span id="bookingEmail"></span>
+                            </div>
+                            <span class="badge badge-brand">Theo tài khoản đăng nhập</span>
+                        </div>
+
+                        <div class="alert alert-success booking-tip">
+                            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                            <span>Kiểm tra lại thông tin trước khi xác nhận. Sau khi đặt, bạn có thể thanh toán hoặc hủy trong mục Tài khoản.</span>
+                        </div>
+
+                        <div id="bookingMessage" class="booking-message" role="alert" aria-live="assertive"></div>
+                    </section>
+
+                    <aside class="card summary-card" aria-labelledby="summaryTitle">
+                        <h2 class="card-title" id="summaryTitle">Đơn đặt phòng của bạn</h2>
+
+                        <div class="summary-hotel">
+                            <div class="summary-thumb">
+                                <img id="summaryImg" alt="" width="140" height="104">
+                                <span class="media-note">Ảnh minh họa</span>
+                            </div>
+                            <div>
+                                <h3 id="summaryHotelName">Đang tải...</h3>
+                                <div id="summaryStars"></div>
+                                <p class="summary-room" id="summaryRoom"></p>
+                            </div>
+                        </div>
+
+                        <dl class="summary-rows">
+                            <div class="kv-row"><dt>Mã khách sạn</dt><dd id="hotelId">--</dd></div>
+                            <div class="kv-row"><dt>Phòng</dt><dd id="roomId">--</dd></div>
+                            <div class="kv-row"><dt>Ngày nhận, trả</dt><dd id="summaryDates">--</dd></div>
+                            <div class="kv-row"><dt>Giá / đêm</dt><dd id="roomPrice">--</dd></div>
+                            <div class="kv-row"><dt>Số đêm</dt><dd id="numberOfNights">--</dd></div>
+                            <div class="kv-row"><dt>Số khách</dt><dd id="numberOfGuests">--</dd></div>
+                        </dl>
+
+                        <div class="summary-total">
+                            <span>Tổng thanh toán</span>
+                            <strong id="totalPrice">0 đ</strong>
+                        </div>
+
+                        <button type="button" class="btn btn-primary btn-lg btn-block confirm-button" onclick="createBooking()">
+                            Xác nhận đặt phòng <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </button>
+                        <button type="button" class="btn btn-outline btn-block back-button" onclick="goBack()">
+                            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Quay lại khách sạn
+                        </button>
+                        <p class="summary-note"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Tổng tiền cuối cùng do hệ thống tính theo giá phòng hiện hành.</p>
+                    </aside>
+                </div>
+            </div>
+
+            <section class="result-wrap" id="bookingFailed" hidden>
+                <div class="result-card">
+                    <div class="result-icon danger" aria-hidden="true"><i class="fa-solid fa-xmark"></i></div>
+                    <h1>Không thể đặt phòng</h1>
+                    <p id="failedText">Phòng bạn đã chọn không còn trống trong khoảng thời gian này.</p>
+                    <p class="result-sub">Vui lòng chọn phòng hoặc ngày khác.</p>
+                    <div class="result-actions">
+                        <button type="button" class="btn btn-primary" onclick="showBookingForm()">Chọn ngày khác</button>
+                        <button type="button" class="btn btn-outline" onclick="goBack()">Xem phòng khác</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer"></footer>
+
+    <script src="/js/ui.js?v=11"></script>
+    <script src="/js/auth.js?v=11"></script>
+    <script src="/js/booking.js?v=11"></script>
+</body>
+
+</html>

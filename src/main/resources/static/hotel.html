@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết khách sạn - Hotel Booking</title>
+    <meta name="theme-color" content="#0f766e">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css?v=11">
+    <link rel="stylesheet" href="/css/hotel.css?v=11">
+</head>
+
+<body>
+    <header class="site-header" data-nav="hotels"></header>
+
+    <main id="main" class="page hotel-page">
+        <div class="container">
+            <nav class="breadcrumb" aria-label="Đường dẫn">
+                <a href="/about.html">Trang chủ</a><i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                <a href="/search.html">Khách sạn</a><i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                <span aria-current="page" id="crumbName">Đang tải...</span>
+            </nav>
+
+            <div class="hotel-title-row">
+                <div>
+                    <h1 class="page-title" id="hotelName">Đang tải...</h1>
+                    <div class="hotel-meta">
+                        <span id="hotelCity"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> --</span>
+                        <span class="dot" aria-hidden="true"></span>
+                        <span id="hotelStars"></span>
+                        <span id="hotelRating"></span>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-outline" id="favBtn" aria-pressed="false">
+                    <i class="fa-regular fa-heart" aria-hidden="true"></i> <span>Lưu yêu thích</span>
+                </button>
+            </div>
+
+            <section class="gallery" id="hotelGallery" aria-label="Hình ảnh khách sạn">
+                <div class="skeleton gallery-main"></div>
+                <div class="skeleton"></div>
+                <div class="skeleton"></div>
+                <div class="skeleton"></div>
+                <div class="skeleton"></div>
+            </section>
+
+            <div class="detail-tabs">
+                <nav class="tab-pills" aria-label="Mục trong trang">
+                    <a href="#overview" class="active">Tổng quan</a>
+                    <a href="#rooms">Danh sách phòng</a>
+                    <a href="#reviews">Đánh giá</a>
+                    <a href="#feedback">Góp ý</a>
+                </nav>
+                <div class="from-price" id="hotelFromPrice" hidden></div>
+            </div>
+
+            <div class="detail-grid">
+                <section class="overview" id="overview" aria-labelledby="overviewTitle">
+                    <h2 class="section-title" id="overviewTitle">Nơi những kỳ nghỉ đáng nhớ bắt đầu</h2>
+                    <p class="overview-text" id="hotelDescription"></p>
+                    <ul class="info-list">
+                        <li id="hotelAddress"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> --</li>
+                        <li id="hotelPhone" hidden></li>
+                    </ul>
+                </section>
+
+                <section class="card availability-card" id="availability" aria-labelledby="availTitle">
+                    <h2 id="availTitle"><i class="fa-regular fa-calendar" aria-hidden="true"></i> Kiểm tra phòng còn trống</h2>
+                    <div class="avail-fields">
+                        <div class="field">
+                            <label for="checkIn">Ngày nhận phòng</label>
+                            <input type="date" id="checkIn">
+                        </div>
+                        <div class="field">
+                            <label for="checkOut">Ngày trả phòng</label>
+                            <input type="date" id="checkOut">
+                        </div>
+                    </div>
+                    <button type="button" onclick="checkAvailableRooms()" class="btn btn-primary btn-block check-button">
+                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Kiểm tra phòng
+                    </button>
+                    <p id="availabilityMessage" class="avail-message" role="status"></p>
+                    <p id="pricePreview" class="avail-message" hidden></p>
+                </section>
+            </div>
+
+            <section class="rooms-section" id="rooms" aria-labelledby="roomsTitle">
+                <div class="section-head">
+                    <div>
+                        <h2 class="section-title" id="roomsTitle">Lựa chọn phòng nghỉ</h2>
+                        <p class="section-sub" id="roomCount"></p>
+                    </div>
+                </div>
+                <div id="roomResults" class="room-list">
+                    <div class="skeleton skeleton-row"></div>
+                    <div class="skeleton skeleton-row"></div>
+                </div>
+            </section>
+
+            <section class="reviews-section" id="reviews" aria-labelledby="reviewsTitle">
+                <div class="section-head">
+                    <h2 class="section-title" id="reviewsTitle">Đánh giá của khách</h2>
+                </div>
+                <div class="reviews-layout">
+                    <div class="review-summary card" id="reviewSummary"></div>
+                    <div>
+                        <div id="reviewList" class="review-list" tabindex="0" role="region" aria-label="Danh sách đánh giá"></div>
+
+                        <div class="card review-form" id="reviewForm" hidden>
+                            <div class="form-hotel">
+                                <img id="reviewHotelImg" alt="" width="120" height="80">
+                                <div>
+                                    <strong id="reviewHotelName">Khách sạn</strong>
+                                    <span>Đánh giá trải nghiệm lưu trú của bạn</span>
+                                </div>
+                            </div>
+                            <div id="reviewFormBody">
+                                <div class="field">
+                                    <span class="field-label" id="starLabel">Chất lượng trải nghiệm</span>
+                                    <div class="star-row">
+                                        <div class="star-picker" role="radiogroup" aria-labelledby="starLabel" id="starPicker"></div>
+                                        <select id="reviewStars" aria-label="Số sao đánh giá">
+                                            <option value="5">5 sao, tuyệt vời</option>
+                                            <option value="4">4 sao, rất tốt</option>
+                                            <option value="3">3 sao, ổn</option>
+                                            <option value="2">2 sao, chưa tốt</option>
+                                            <option value="1">1 sao, tệ</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <label for="reviewComment">Nhận xét của bạn</label>
+                                    <textarea id="reviewComment" rows="4" maxlength="1000" placeholder="Chia sẻ cảm nhận của bạn về không gian, dịch vụ và trải nghiệm..."></textarea>
+                                </div>
+                                <button class="btn btn-primary" id="submitReview" type="button" onclick="submitReview()">
+                                    Gửi đánh giá <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                            <div class="sent-state" id="reviewSent" hidden>
+                                <span class="sent-icon" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+                                <h3>Đã gửi đánh giá</h3>
+                                <p>Cảm ơn bạn đã chia sẻ trải nghiệm. Đánh giá đã được thêm vào danh sách bên trên.</p>
+                                <button type="button" class="btn btn-outline btn-sm" onclick="resetReviewForm()">Viết đánh giá khác</button>
+                            </div>
+                        </div>
+                        <p class="login-hint" id="reviewLoginHint" hidden>
+                            <a href="/login.html">Đăng nhập</a> để viết đánh giá hoặc gửi góp ý cho khách sạn.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card feedback-card" id="feedbackSection" hidden aria-labelledby="feedbackTitle">
+                <div id="feedback" class="anchor"></div>
+                <div class="feedback-head">
+                    <span class="feature-icon" aria-hidden="true"><i class="fa-regular fa-comment-dots"></i></span>
+                    <div>
+                        <h2 id="feedbackTitle">Góp ý cho khách sạn</h2>
+                        <p>Góp ý được gửi riêng cho quản trị viên, không hiển thị công khai.</p>
+                    </div>
+                </div>
+                <div id="feedbackBody">
+                    <div class="field">
+                        <label for="feedbackContent">Nội dung góp ý</label>
+                        <textarea id="feedbackContent" rows="3" maxlength="1000" placeholder="Bạn muốn góp ý điều gì về khách sạn này?"></textarea>
+                    </div>
+                    <button type="button" class="btn btn-primary" onclick="submitFeedback()">
+                        <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Gửi góp ý
+                    </button>
+                </div>
+                <div class="sent-state" id="feedbackSent" hidden>
+                    <span class="sent-icon" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+                    <h3>Đã gửi góp ý</h3>
+                    <p>Cảm ơn bạn. Quản trị viên sẽ xem và xử lý góp ý này.</p>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="resetFeedbackForm()">Gửi góp ý khác</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer"></footer>
+
+    <script src="/js/ui.js?v=11"></script>
+    <script src="/js/auth.js?v=11"></script>
+    <script src="/js/hotel.js?v=11"></script>
+</body>
+
+</html>

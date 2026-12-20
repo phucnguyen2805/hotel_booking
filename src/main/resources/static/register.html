@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký - Hotel Booking</title>
+    <meta name="description" content="Tạo tài khoản Hotel Booking để đặt phòng và lưu khách sạn yêu thích.">
+    <meta name="theme-color" content="#0f766e">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css?v=11">
+    <link rel="stylesheet" href="/css/auth.css?v=11">
+</head>
+
+<body>
+    <header class="site-header" data-nav="account"></header>
+
+    <main id="main" class="auth-page">
+        <div class="auth-shell">
+            <aside class="auth-visual" aria-hidden="true">
+                <span class="media-note">Ảnh minh họa</span>
+                <span class="kicker">Hotel Booking</span>
+                <h2>Chạm đến những hành trình đáng nhớ.</h2>
+                <p>Khám phá, đặt phòng và lưu giữ những khoảnh khắc tuyệt vời theo cách của bạn.</p>
+            </aside>
+
+            <section class="auth-panel">
+                <div class="auth-view">
+                    <span class="eyebrow pill">Tài khoản của bạn</span>
+                    <h1>Tạo tài khoản mới</h1>
+                    <p class="auth-lead">Mở ra những trải nghiệm lưu trú đáng nhớ.</p>
+
+                    <form class="auth-form" onsubmit="register(event)" novalidate>
+                        <div class="field" id="nameField">
+                            <label for="name">Họ và tên</label>
+                            <input type="text" id="name" autocomplete="name" placeholder="Nguyễn Văn A" required>
+                        </div>
+
+                        <div class="field" id="emailField">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" autocomplete="email" placeholder="ban@example.com" required aria-describedby="emailError">
+                            <div class="auth-message" id="emailError" role="alert"></div>
+                        </div>
+
+                        <div class="field" id="passwordField">
+                            <label for="password">Mật khẩu</label>
+                            <div class="control password-wrap">
+                                <input type="password" id="password" autocomplete="new-password" placeholder="Tối thiểu 6 ký tự" minlength="6" required>
+                                <button type="button" class="password-toggle" aria-label="Hiện mật khẩu" aria-pressed="false"><i class="fa-regular fa-eye" aria-hidden="true"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="field" id="confirmField">
+                            <label for="confirmPassword">Xác nhận mật khẩu</label>
+                            <div class="control password-wrap">
+                                <input type="password" id="confirmPassword" autocomplete="new-password" placeholder="Nhập lại mật khẩu" minlength="6" required>
+                                <button type="button" class="password-toggle" aria-label="Hiện mật khẩu" aria-pressed="false"><i class="fa-regular fa-eye" aria-hidden="true"></i></button>
+                            </div>
+                        </div>
+
+                        <div id="registerMessage" class="auth-message" role="status" aria-live="polite"></div>
+
+                        <button type="submit" class="btn btn-primary btn-lg auth-button">Đăng ký</button>
+                    </form>
+
+                    <p class="auth-switch">Đã có tài khoản? <a href="/login.html">Đăng nhập</a></p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer"></footer>
+
+    <script src="/js/ui.js?v=11"></script>
+    <script src="/js/auth.js?v=11"></script>
+    <script src="/js/register.js?v=11"></script>
+</body>
+
+</html>

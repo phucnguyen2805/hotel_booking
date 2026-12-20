@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tìm khách sạn - Hotel Booking</title>
+    <meta name="description" content="Tìm và đặt phòng khách sạn theo thành phố, số sao, giá và loại phòng trên Hotel Booking.">
+    <meta property="og:title" content="Tìm khách sạn - Hotel Booking">
+    <meta property="og:description" content="Tìm kiếm khách sạn nhanh chóng, minh bạch giá.">
+    <meta name="theme-color" content="#0f766e">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css?v=11">
+    <link rel="stylesheet" href="/css/search.css?v=11">
+</head>
+
+<body>
+    <header class="site-header" data-nav="hotels"></header>
+
+    <main id="main" class="page">
+        <div class="container">
+            <section class="result-card denied-card" id="deniedCard" hidden aria-labelledby="deniedTitle">
+                <div class="result-icon danger" aria-hidden="true"><i class="fa-solid fa-xmark"></i></div>
+                <h1 id="deniedTitle">Không có quyền truy cập</h1>
+                <p>Tài khoản hiện tại không được cấp quyền vào trang quản trị. Vui lòng tiếp tục ở khu vực dành cho khách hàng.</p>
+                <div class="result-actions">
+                    <a class="btn btn-primary" href="/search.html">Tìm khách sạn</a>
+                    <a class="btn btn-outline" href="/about.html">Quay về trang chủ</a>
+                </div>
+            </section>
+
+            <div id="searchArea">
+                <div class="page-head center search-intro" id="searchIntro">
+                    <div>
+                        <span class="eyebrow pill">Tìm kiếm dễ dàng</span>
+                        <h1 class="page-title">Tìm nơi lưu trú lý tưởng của bạn</h1>
+                        <p class="page-sub">Chọn điểm đến, ngày lưu trú và loại phòng để xem khách sạn phù hợp.</p>
+                    </div>
+                </div>
+
+                <form class="search-panel" id="searchForm" role="search" aria-label="Tìm khách sạn">
+                    <div class="field">
+                        <label for="city">Điểm đến</label>
+                        <div class="control">
+                            <i class="fa-solid fa-location-dot lead" aria-hidden="true"></i>
+                            <input type="text" id="city" list="cityList" placeholder="Chọn thành phố" autocomplete="off">
+                        </div>
+                        <datalist id="cityList"></datalist>
+                    </div>
+                    <div class="field">
+                        <label for="searchCheckIn">Ngày nhận phòng</label>
+                        <input type="date" id="searchCheckIn">
+                    </div>
+                    <div class="field">
+                        <label for="searchCheckOut">Ngày trả phòng</label>
+                        <input type="date" id="searchCheckOut">
+                    </div>
+                    <div class="field">
+                        <label for="roomType">Loại phòng</label>
+                        <div class="control">
+                            <i class="fa-solid fa-bed lead" aria-hidden="true"></i>
+                            <select id="roomType">
+                                <option value="">Tất cả loại phòng</option>
+                                <option value="Standard">Standard</option>
+                                <option value="Superior">Superior</option>
+                                <option value="Deluxe">Deluxe</option>
+                                <option value="Suite">Suite</option>
+                                <option value="Family">Family</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary search-button"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Tìm kiếm</button>
+                </form>
+
+                <section class="search-empty card" id="searchStart" aria-labelledby="startTitle">
+                    <span class="empty-icon" aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></span>
+                    <h2 id="startTitle">Bạn muốn đi đâu?</h2>
+                    <p>Chọn địa điểm và ngày lưu trú để khám phá những khách sạn phù hợp nhất.</p>
+                    <div class="chip-group" id="cityChips" aria-label="Thành phố có khách sạn"></div>
+                </section>
+
+                <div class="results-layout" id="resultsLayout" hidden>
+                    <aside class="filter-card card" aria-labelledby="filterTitle">
+                        <h2 id="filterTitle">Bộ lọc tìm kiếm</h2>
+                        <div class="filter-block">
+                            <label class="field-label" for="maxPrice">Giá tối đa mỗi đêm</label>
+                            <div class="range-values"><span>0 đ</span><strong id="maxPriceLabel">Không giới hạn</strong></div>
+                            <input type="range" id="maxPrice" min="200000" max="5000000" step="100000" value="5000000" aria-describedby="maxPriceLabel">
+                        </div>
+                        <fieldset class="filter-block">
+                            <legend class="field-label">Hạng sao</legend>
+                            <div class="star-options" id="minStars" role="radiogroup">
+                                <label><input type="radio" name="minStars" value="" checked> <span>Tất cả</span></label>
+                                <label><input type="radio" name="minStars" value="5"> <span class="stars">★★★★★</span></label>
+                                <label><input type="radio" name="minStars" value="4"> <span class="stars">★★★★</span> <small>trở lên</small></label>
+                                <label><input type="radio" name="minStars" value="3"> <span class="stars">★★★</span> <small>trở lên</small></label>
+                                <label><input type="radio" name="minStars" value="2"> <span class="stars">★★</span> <small>trở lên</small></label>
+                            </div>
+                        </fieldset>
+                        <button type="button" class="btn btn-outline btn-block" id="resetFilters">Đặt lại bộ lọc</button>
+                    </aside>
+
+                    <section class="results-main" aria-labelledby="resultTitle">
+                        <div class="results-head">
+                            <div>
+                                <h2 class="section-title" id="resultTitle">Khách sạn</h2>
+                                <p class="section-sub" id="resultCount" aria-live="polite">Chưa tìm kiếm</p>
+                            </div>
+                            <label class="sort-pill">
+                                <span>Sắp xếp:</span>
+                                <select id="hotelSort" aria-label="Sắp xếp kết quả">
+                                    <option value="default">Mặc định</option>
+                                    <option value="price_asc">Giá thấp đến cao</option>
+                                    <option value="price_desc">Giá cao đến thấp</option>
+                                    <option value="stars_desc">Sao cao đến thấp</option>
+                                    <option value="stars_asc">Sao thấp đến cao</option>
+                                    <option value="name_asc">Tên A đến Z</option>
+                                    <option value="name_desc">Tên Z đến A</option>
+                                </select>
+                            </label>
+                        </div>
+                        <div id="hotelResults" class="hotel-grid"></div>
+                        <a class="cta-strip" href="/about.html">
+                            <span><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Khám phá những kỳ nghỉ đáng nhớ với Hotel Booking</span>
+                            <span class="cta-link">Khách sạn nổi bật <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                        </a>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer"></footer>
+
+    <script src="/js/ui.js?v=11"></script>
+    <script src="/js/auth.js?v=11"></script>
+    <script src="/js/app.js?v=11"></script>
+</body>
+
+</html>

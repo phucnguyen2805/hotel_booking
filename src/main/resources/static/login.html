@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập - Hotel Booking</title>
+    <meta name="description" content="Đăng nhập Hotel Booking để đặt phòng và quản lý booking.">
+    <meta name="theme-color" content="#0f766e">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css?v=11">
+    <link rel="stylesheet" href="/css/auth.css?v=11">
+</head>
+
+<body>
+    <header class="site-header" data-nav="account"></header>
+
+    <main id="main" class="auth-page">
+        <div class="auth-shell">
+            <aside class="auth-visual" aria-hidden="true">
+                <span class="media-note">Ảnh minh họa</span>
+                <span class="kicker">Hotel Booking</span>
+                <h2>Chạm đến những hành trình đáng nhớ.</h2>
+                <p>Khám phá, đặt phòng và lưu giữ những khoảnh khắc tuyệt vời theo cách của bạn.</p>
+            </aside>
+
+            <section class="auth-panel">
+                <div class="auth-view" id="loginView">
+                    <span class="eyebrow pill">Tài khoản của bạn</span>
+                    <h1>Chào mừng trở lại</h1>
+                    <p class="auth-lead">Đăng nhập để tiếp tục hành trình của bạn.</p>
+
+                    <form class="auth-form" onsubmit="login(event)" novalidate>
+                        <div class="field" id="emailField">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" autocomplete="email" placeholder="ban@example.com" required>
+                        </div>
+
+                        <div class="field" id="passwordField">
+                            <label for="password">Mật khẩu</label>
+                            <div class="control password-wrap">
+                                <input type="password" id="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required>
+                                <button type="button" class="password-toggle" aria-label="Hiện mật khẩu" aria-pressed="false"><i class="fa-regular fa-eye" aria-hidden="true"></i></button>
+                            </div>
+                        </div>
+
+                        <div id="loginMessage" class="auth-message" role="alert" aria-live="assertive"></div>
+
+                        <div class="auth-row-end">
+                            <a href="#" class="text-link" id="forgotLink" onclick="toggleForgot(event)">Quên mật khẩu?</a>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg auth-button">Đăng nhập</button>
+                    </form>
+
+                    <p class="auth-switch">Chưa có tài khoản? <a href="/register.html">Đăng ký ngay</a></p>
+                </div>
+
+                <div class="auth-view" id="forgotBox" hidden>
+                    <span class="eyebrow pill">Tài khoản của bạn</span>
+                    <h1 id="forgotTitle">Quên mật khẩu</h1>
+                    <p class="auth-lead" id="forgotLead">Nhập email đã đăng ký, hệ thống sẽ tạo mã OTP gồm 6 chữ số để đặt lại mật khẩu.</p>
+
+                    <form class="auth-form" id="otpRequestForm" onsubmit="requestOtp(event)" novalidate>
+                        <div class="field">
+                            <label for="forgotEmail">Email tài khoản</label>
+                            <div class="control">
+                                <i class="fa-regular fa-envelope lead" aria-hidden="true"></i>
+                                <input type="email" id="forgotEmail" autocomplete="email" placeholder="Nhập email đã đăng ký" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg auth-button" id="otpBtn">Gửi mã OTP</button>
+                    </form>
+
+                    <form class="auth-form" id="resetForm" onsubmit="resetWithOtp(event)" hidden novalidate>
+                        <div class="sent-to"><i class="fa-regular fa-envelope" aria-hidden="true"></i><span>Mã được tạo cho <strong id="otpSentTo"></strong></span></div>
+
+                        <div class="field">
+                            <label for="otpCode">Mã OTP (hiệu lực 5 phút)</label>
+                            <div class="otp-wrap" id="otpWrap">
+                                <div class="otp-boxes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                                <input type="text" id="otpCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="newPassword">Mật khẩu mới (tối thiểu 6 ký tự)</label>
+                            <div class="control password-wrap">
+                                <input type="password" id="newPassword" autocomplete="new-password" minlength="6" placeholder="Nhập mật khẩu mới" required>
+                                <button type="button" class="password-toggle" aria-label="Hiện mật khẩu" aria-pressed="false"><i class="fa-regular fa-eye" aria-hidden="true"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="resend-row">
+                            <span id="resendHint"></span>
+                            <button type="button" class="text-link" id="resendBtn" onclick="resendOtp()" disabled>Gửi lại mã</button>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg auth-button">Xác nhận và đặt lại mật khẩu</button>
+                    </form>
+
+                    <div id="forgotMessage" class="auth-message" role="status" aria-live="polite"></div>
+
+                    <p class="auth-switch">Nhớ mật khẩu rồi? <button type="button" class="text-link" onclick="showLoginView()">Quay lại đăng nhập</button></p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer"></footer>
+
+    <script src="/js/ui.js?v=11"></script>
+    <script src="/js/auth.js?v=11"></script>
+    <script src="/js/login.js?v=11"></script>
+</body>
+
+</html>

@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản trị - Hotel Booking</title>
+    <meta name="theme-color" content="#0f766e">
+    <meta name="robots" content="noindex">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css?v=11">
+    <link rel="stylesheet" href="/css/admin.css?v=11">
+</head>
+
+<body class="admin-body">
+    <a class="skip-link" href="#main">Bỏ qua menu</a>
+
+    <div class="admin-layout">
+        <aside class="sidebar" id="adminSidebar" aria-label="Menu quản trị">
+            <a class="sidebar-brand" href="/admin.html">
+                <i class="fa-solid fa-bed" aria-hidden="true"></i>
+                <span><strong>Hotel Booking</strong><small>Admin panel</small></span>
+            </a>
+
+            <p class="sidebar-label">Quản lý hệ thống</p>
+
+            <nav class="sidebar-menu">
+                <button type="button" class="menu-item active" onclick="showSection('dashboard', this)" aria-current="page"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Tổng quan</span></button>
+                <button type="button" class="menu-item" onclick="showSection('hotels', this)"><i class="fa-solid fa-building" aria-hidden="true"></i><span>Khách sạn</span></button>
+                <button type="button" class="menu-item" onclick="showSection('rooms', this)"><i class="fa-solid fa-door-open" aria-hidden="true"></i><span>Phòng</span></button>
+                <button type="button" class="menu-item" onclick="showSection('bookings', this)"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i><span>Booking</span></button>
+                <button type="button" class="menu-item" onclick="showSection('revenue', this)"><i class="fa-solid fa-chart-column" aria-hidden="true"></i><span>Doanh thu</span></button>
+                <button type="button" class="menu-item" onclick="showSection('users', this)"><i class="fa-solid fa-users" aria-hidden="true"></i><span>Người dùng</span></button>
+                <button type="button" class="menu-item" onclick="showSection('feedbacks', this)"><i class="fa-regular fa-comment-dots" aria-hidden="true"></i><span>Góp ý</span></button>
+                <button type="button" class="menu-item" onclick="showSection('audit', this)"><i class="fa-solid fa-list-check" aria-hidden="true"></i><span>Nhật ký</span></button>
+                <button type="button" class="menu-item" onclick="showSection('backup', this)"><i class="fa-solid fa-database" aria-hidden="true"></i><span>Sao lưu và phục hồi</span></button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="/about.html"><i class="fa-solid fa-globe" aria-hidden="true"></i> Xem trang khách</a>
+                <button type="button" onclick="logout()"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Đăng xuất</button>
+            </div>
+        </aside>
+        <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleAdminSidebar(false)"></div>
+
+        <main class="admin-main" id="main">
+            <header class="admin-topbar">
+                <button type="button" class="admin-menu-toggle icon-btn" onclick="toggleAdminSidebar()" aria-label="Mở menu quản trị" aria-controls="adminSidebar" aria-expanded="false"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+                <nav class="admin-crumb" aria-label="Breadcrumb">Trang quản trị <span aria-hidden="true">/</span> <strong id="pageTitle">Tổng quan</strong></nav>
+                <div class="admin-user">
+                    <span class="avatar" id="adminAvatar" aria-hidden="true">AD</span>
+                    <span><strong id="adminName">Admin</strong><small>Quản trị viên</small></span>
+                </div>
+            </header>
+
+            <section id="dashboard" class="admin-section active" aria-labelledby="dashTitle">
+                <div class="admin-head">
+                    <div>
+                        <h1 class="admin-title" id="dashTitle">Tổng quan hệ thống</h1>
+                        <p>Theo dõi hoạt động và các chỉ số vận hành của Hotel Booking.</p>
+                    </div>
+                    <div class="head-actions">
+                        <span class="pill-chip"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <span id="dashMonth">Tháng này</span></span>
+                        <button type="button" class="btn btn-outline btn-sm" onclick="runSeedData()"><i class="fa-solid fa-seedling" aria-hidden="true"></i> Nạp dữ liệu mẫu</button>
+                    </div>
+                </div>
+
+                <div class="stat-grid">
+                    <article class="stat-card">
+                        <div class="stat-top"><div class="stat-title">Khách sạn</div><span class="stat-icon" aria-hidden="true"><i class="fa-solid fa-building"></i></span></div>
+                        <div id="hotelCount" class="stat-value">0</div>
+                        <div class="stat-foot">Tổng số khách sạn trong hệ thống</div>
+                    </article>
+                    <article class="stat-card">
+                        <div class="stat-top"><div class="stat-title">Phòng</div><span class="stat-icon" aria-hidden="true"><i class="fa-solid fa-bed"></i></span></div>
+                        <div id="roomCount" class="stat-value">0</div>
+                        <div class="stat-foot">Tổng số phòng của các khách sạn</div>
+                    </article>
+                    <article class="stat-card">
+                        <div class="stat-top"><div class="stat-title">Booking tháng này (theo ngày nhận phòng)</div><span class="stat-icon" aria-hidden="true"><i class="fa-regular fa-calendar-check"></i></span></div>
+                        <div id="bookingCount" class="stat-value">0</div>
+                        <div class="stat-foot">Không tính booking đã hủy</div>
+                    </article>
+                    <article class="stat-card">
+                        <div class="stat-top"><div class="stat-title">Doanh thu tháng này (theo ngày nhận phòng)</div><span class="stat-icon" aria-hidden="true"><i class="fa-solid fa-coins"></i></span></div>
+                        <div id="revenueCount" class="stat-value">0 đ</div>
+                        <div class="stat-foot" id="paidRevenueNote">Tổng tiền các booking đó</div>
+                    </article>
+                </div>
+
+                <div id="adminNotifications" class="admin-notifications"></div>
+
+                <div class="dash-grid">
+                    <article class="card chart-card">
+                        <div class="card-head">
+                            <h2 class="card-title">Doanh thu theo tháng</h2>
+                            <span class="pill-chip">6 tháng gần nhất, theo tháng nhận phòng</span>
+                        </div>
+                        <div class="chart-box"><canvas id="dashboardChart" aria-label="Biểu đồ doanh thu 6 tháng gần nhất" role="img"></canvas></div>
+                    </article>
+                    <article class="card chart-card">
+                        <div class="card-head">
+                            <h2 class="card-title">Tình trạng thanh toán</h2>
+                        </div>
+                        <div class="donut-box">
+                            <canvas id="statusChart" aria-label="Tỷ lệ booking đã thanh toán" role="img"></canvas>
+                            <div class="donut-center"><strong id="paidRate">--</strong><span>đã thanh toán</span></div>
+                        </div>
+                        <ul class="donut-legend" id="statusLegend"></ul>
+                    </article>
+                </div>
+
+                <article class="card recent-card">
+                    <div class="card-head">
+                        <h2 class="card-title">Đặt phòng gần đây</h2>
+                        <button type="button" class="link-arrow" onclick="openSection('bookings')">Xem tất cả <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead><tr><th scope="col">Mã</th><th scope="col">Khách</th><th scope="col">Khách sạn</th><th scope="col">Nhận phòng</th><th scope="col" class="num">Tổng tiền</th><th scope="col">Trạng thái</th></tr></thead>
+                            <tbody id="recentBookings"><tr><td colspan="6" class="table-empty">Đang tải...</td></tr></tbody>
+                        </table>
+                    </div>
+                </article>
+            </section>
+
+            <section id="hotels" class="admin-section" aria-labelledby="hotelsTitle">
+                <div class="admin-head">
+                    <div>
+                        <h1 class="admin-title" id="hotelsTitle">Quản lý khách sạn</h1>
+                        <p>Thêm, sửa và xóa khách sạn trong hệ thống.</p>
+                    </div>
+                    <div class="head-actions">
+                        <button type="button" class="btn btn-primary" onclick="openHotelModal()"><i class="fa-solid fa-plus" aria-hidden="true"></i> Thêm khách sạn</button>
+                    </div>
+                </div>
+
+                <div class="card table-card">
+                    <div class="table-toolbar">
+                        <div class="search-input">
+                            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                            <label class="sr-only" for="hotelSearch">Tìm khách sạn</label>
+                            <input type="search" id="hotelSearch" class="input" placeholder="Tìm theo mã, tên hoặc thành phố..." oninput="filterHotels()">
+                        </div>
+                        <span class="table-count" id="hotelTotal"></span>
+                    </div>
+                    <div id="hotelMessage" class="message" role="status"></div>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead><tr><th scope="col">Mã KS</th><th scope="col">Tên khách sạn</th><th scope="col">Thành phố</th><th scope="col">Hạng sao</th><th scope="col">Ảnh</th><th scope="col">Thao tác</th></tr></thead>
+                            <tbody id="hotelTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="rooms" class="admin-section" aria-labelledby="roomsTitle">
+                <div class="admin-head">
+                    <div>
+                        <h1 class="admin-title" id="roomsTitle">Quản lý phòng</h1>
+                        <p>Quản lý phòng theo từng khách sạn.</p>
+                    </div>
+                    <div class="head-actions">
+                        <button type="button" class="btn btn-primary" onclick="openRoomModal()"><i class="fa-solid fa-plus" aria-hidden="true"></i> Thêm phòng</button>
+                    </div>
+                </div>
+
+                <div class="card table-card">
+                    <div class="table-toolbar">
+                        <div class="search-input">
+                            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                            <label class="sr-only" for="roomSearch">Tìm phòng</label>
+                            <input type="search" id="roomSearch" class="input" placeholder="Tìm theo mã phòng, loại phòng..." oninput="filterRooms()">
+                        </div>
+                        <label class="sr-only" for="roomHotelFilter">Lọc theo khách sạn</label>
+                        <select id="roomHotelFilter" class="input toolbar-select" onchange="tablePages.roomTable = 1; loadRooms()">
+                            <option value="">Tất cả khách sạn</option>
+                        </select>
+                    </div>
+                    <div id="roomMessage" class="message" role="status"></div>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead><tr><th scope="col">Mã phòng</th><th scope="col">Khách sạn</th><th scope="col">Loại phòng</th><th scope="col" class="num">Giá / đêm</th><th scope="col">Sức chứa</th><th scope="col">Thao tác</th></tr></thead>
+                            <tbody id="roomTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="revenue" class="admin-section" aria-labelledby="revenueTitle">
+                <div class="admin-head">
+                    <div>
+                        <h1 class="admin-title" id="revenueTitle">Doanh thu</h1>
+                        <p>Xem doanh thu theo khách sạn và tháng (theo ngày nhận phòng).</p>
+                    </div>
+                </div>
+
+                <div class="card filter-bar">
+                    <div class="field">
+                        <label for="revenueHotel">Khách sạn</label>
+                        <select id="revenueHotel"></select>
+                    </div>
+                    <div class="field">
+                        <label for="revenueMonth">Tháng</label>
+                        <input type="month" id="revenueMonth">
+                    </div>
+                    <button type="button" class="btn btn-primary" onclick="loadRevenue()"><i class="fa-solid fa-chart-column" aria-hidden="true"></i> Xem doanh thu</button>
+                    <button type="button" class="btn btn-outline" onclick="exportRevenueCsv()"><i class="fa-solid fa-file-csv" aria-hidden="true"></i> Xuất CSV</button>
+                </div>
+
+                <div id="revenueMessage" class="message" role="status"></div>
+                <div id="revenueResult" class="revenue-result"></div>
+
+                <div class="chart-grid" id="revenueCharts" hidden>
+                    <article class="card chart-card">
+                        <div class="card-head"><h2 class="card-title">Doanh thu theo ngày</h2></div>
+                        <div class="chart-box"><canvas id="revenueChart" role="img" aria-label="Biểu đồ doanh thu theo ngày"></canvas></div>
+                    </article>
+                    <article class="card chart-card">
+                        <div class="card-head"><h2 class="card-title">Booking theo ngày</h2></div>
+                        <div class="chart-box"><canvas id="bookingChart" role="img" aria-label="Biểu đồ số booking theo ngày"></canvas></div>
+                    </article>
+                </div>
+            </section>
+
+            <section id="bookings" class="admin-section" aria-labelledby="bookingsTitle">
+                <div class="admin-head">
+                    <div>
+                        <h1 class="admin-title" id="bookingsTitle">Quản lý booking</h1>
+                        <p>Xem ai đã đặt phòng, cập nhật trạng thái hoặc hủy.</p>
+                    </div>
+                    <div class="head-actions">
+                        <button type="button" class="btn btn-outline" onclick="exportBookingsCsv()"><i class="fa-solid fa-file-csv" aria-hidden="true"></i> Xuất CSV</button>
+                        <button type="button" class="btn btn-primary" onclick="loadAdminBookings()"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Làm mới</button>
+                    </div>
+                </div>
+
+                <div class="mini-stats" id="bookingStats"></div>
+
+                <div class="card table-card">
+                    <div class="table-toolbar">
+                        <div class="search-input">
+                            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                            <label class="sr-only" for="bookingSearch">Tìm booking</label>
+                            <input type="search" id="bookingSearch" class="input" placeholder="Tìm mã booking, khách, khách sạn, phòng..." oninput="filterBookings()">
+                        </div>
+                    </div>
+                    <div id="bookingAdminMessage" class="message" role="status"></div>
+                    <div class="table-wrap">
+                        <table class="data-table booking-admin-table">
+                            <thead><tr><th scope="col">Mã</th><th scope="col">Khách</th><th scope="col">Khách sạn, phòng</th><th scope="col">Nhận, trả</th><th scope="col" class="num">Tổng tiền</th><th scope="col">Trạng thái</th><th scope="col">Thanh toán</th><th scope="col">Thao tác</th></tr></thead>
+                            <tbody id="bookingTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="feedbacks" class="admin-section" aria-labelledby="feedbackTitle">
+                <div class="admin-head">
+                    <div>
+                        <h1 class="admin-title" id="feedbackTitle">Góp ý của khách</h1>
+                        <p>Xem và xử lý góp ý gửi từ trang khách sạn.</p>
+                    </div>
+                    <div class="head-actions">
+                        <button type="button" class="btn btn-primary" onclick="loadAdminFeedbacks()"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Làm mới</button>
+                    </div>
+                </div>
+                <div class="card table-card">
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead><tr><th scope="col">Thời gian</th><th scope="col">Khách sạn</th><th scope="col">Người gửi</th><th scope="col">Nội dung</th><th scope="col">Trạng thái</th><th scope="col">Thao tác</th></tr></thead>
+                            <tbody id="feedbackTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="audit" class="admin-section" aria-labelledby="auditTitle">
+                <div class="admin-head">
+                    <div>
+                        <h1 class="admin-title" id="auditTitle">Nhật ký thao tác</h1>
+                        <p>50 hành động quản trị gần nhất.</p>
+                    </div>
+                    <div class="head-actions">
+                        <button type="button" class="btn btn-primary" onclick="loadAuditLogs()"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Làm mới</button>
+                    </div>
+                </div>
+                <div class="card table-card">
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead><tr><th scope="col">Thời gian</th><th scope="col">Người thực hiện</th><th scope="col">Hành động</th><th scope="col">Chi tiết</th></tr></thead>
+                            <tbody id="auditTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="users" class="admin-section" aria-labelledby="usersTitle">
+                <div class="admin-head">
+                    <div>
+                        <h1 class="admin-title" id="usersTitle">Quản lý người dùng</h1>
+                        <p>Xem danh sách tài khoản, khóa hoặc mở khóa, đổi vai trò.</p>
+                    </div>
+                    <div class="head-actions">
+                        <button type="button" class="btn btn-primary" onclick="loadAdminUsers()"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Làm mới</button>
+                    </div>
+                </div>
+                <div class="card table-card">
+                    <div class="table-toolbar">
+                        <div class="search-input">
+                            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                            <label class="sr-only" for="userSearch">Tìm người dùng</label>
+                            <input type="search" id="userSearch" class="input" placeholder="Tìm theo tên, email, mã người dùng..." oninput="filterUsers()">
+                        </div>
+                        <span class="table-count" id="userTotal"></span>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead><tr><th scope="col">Người dùng</th><th scope="col">Mã</th><th scope="col">Vai trò</th><th scope="col">Trạng thái</th><th scope="col">Thao tác</th></tr></thead>
+                            <tbody id="userTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="backup" class="admin-section" aria-labelledby="backupTitle">
+                <div class="admin-head">
+                    <div>
+                        <h1 class="admin-title" id="backupTitle">Sao lưu và phục hồi dữ liệu</h1>
+                        <p>Xuất bản sao lưu, khôi phục từ bản gần nhất hoặc từ file JSON.</p>
+                    </div>
+                </div>
+
+                <div class="backup-grid">
+                    <article class="card backup-card">
+                        <span class="backup-icon" aria-hidden="true"><i class="fa-solid fa-cloud-arrow-up"></i></span>
+                        <h2>Sao lưu dữ liệu</h2>
+                        <p>Xuất DynamoDB, MongoDB và bảng xếp hạng Redis ra file JSON trên máy chủ.</p>
+                        <button type="button" class="btn btn-primary" onclick="backupData()">Tạo bản sao lưu</button>
+                    </article>
+                    <article class="card backup-card">
+                        <span class="backup-icon" aria-hidden="true"><i class="fa-solid fa-rotate-left"></i></span>
+                        <h2>Khôi phục dữ liệu</h2>
+                        <p>Khôi phục từ bản sao lưu mới nhất trên máy chủ. Các item cùng khóa sẽ bị ghi đè.</p>
+                        <button type="button" class="btn btn-outline" onclick="restoreData()">Khôi phục bản mới nhất</button>
+                    </article>
+                    <article class="card backup-card">
+                        <span class="backup-icon" aria-hidden="true"><i class="fa-solid fa-file-import"></i></span>
+                        <h2>Nhập từ file</h2>
+                        <p>Khôi phục từ file JSON sao lưu tải lên (ghi theo khóa, không tạo bản trùng).</p>
+                        <label class="file-pick">
+                            <input type="file" id="restoreFile" accept="application/json,.json">
+                            <span id="restoreFileName">Chọn file JSON</span>
+                        </label>
+                        <button type="button" class="btn btn-outline" onclick="importBackupFile()">Nhập dữ liệu</button>
+                    </article>
+                </div>
+
+                <div id="backupMessage" class="message" role="status"></div>
+
+                <article class="card table-card">
+                    <div class="card-head"><h2 class="card-title">Các bản sao lưu trên máy chủ</h2></div>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead><tr><th scope="col">File</th><th scope="col">Thời điểm (theo tên file)</th><th scope="col" class="num">Dung lượng</th><th scope="col">Thao tác</th></tr></thead>
+                            <tbody id="backupList"><tr><td colspan="4" class="table-empty">Chưa tải danh sách</td></tr></tbody>
+                        </table>
+                    </div>
+                </article>
+            </section>
+        </main>
+    </div>
+
+    <div id="hotelModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="hotelModalTitle">
+        <div class="modal-content modal-wide">
+            <div class="modal-header">
+                <div>
+                    <h2 id="hotelModalTitle">Thêm khách sạn</h2>
+                    <p>Điền thông tin chính xác để cập nhật hệ thống.</p>
+                </div>
+                <button type="button" class="modal-close" onclick="closeHotelModal()" aria-label="Đóng"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+            </div>
+            <input type="hidden" id="hotelEditId">
+            <div class="modal-grid">
+                <div class="field"><label for="hotelId">Mã khách sạn</label><input id="hotelId" placeholder="VD: H19"></div>
+                <div class="field"><label for="hotelName">Tên khách sạn</label><input id="hotelName" placeholder="Nhập tên khách sạn"></div>
+                <div class="field"><label for="hotelCity">Thành phố</label><input id="hotelCity" list="adminCityList" placeholder="VD: Đà Nẵng"></div>
+                <div class="field"><label for="hotelStars">Hạng sao</label>
+                    <select id="hotelStars"><option value="5">5 sao</option><option value="4">4 sao</option><option value="3">3 sao</option><option value="2">2 sao</option><option value="1">1 sao</option></select>
+                </div>
+                <div class="field span-2"><label for="hotelAddress">Địa chỉ</label><input id="hotelAddress" placeholder="Nhập địa chỉ chi tiết"></div>
+                <div class="field span-2">
+                    <label for="hotelImageUrl">Ảnh khách sạn</label>
+                    <div class="upload-row">
+                        <input type="file" id="hotelImageFile" accept="image/*" aria-label="Chọn file ảnh khách sạn">
+                        <button type="button" class="btn btn-soft btn-sm" onclick="uploadImage('hotelImageFile','hotelImageUrl','hotel')"><i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i> Tải ảnh lên</button>
+                    </div>
+                    <input type="text" id="hotelImageUrl" placeholder="URL ảnh (tự điền sau khi tải lên, có thể để trống)" oninput="setImagePreview('hotelImageUrl', this.value.trim())">
+                    <img id="hotelImageUrlPreview" class="img-preview" alt="Xem trước ảnh khách sạn">
+                </div>
+            </div>
+            <datalist id="adminCityList"></datalist>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-ghost" onclick="closeHotelModal()">Hủy</button>
+                <button type="button" class="btn btn-primary" onclick="saveHotel()">Lưu khách sạn</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="roomModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="roomModalTitle">
+        <div class="modal-content modal-wide">
+            <div class="modal-header">
+                <div>
+                    <h2 id="roomModalTitle">Thêm phòng</h2>
+                    <p>Giá phòng là giá cho một đêm, tính bằng VND.</p>
+                </div>
+                <button type="button" class="modal-close" onclick="closeRoomModal()" aria-label="Đóng"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+            </div>
+            <input type="hidden" id="roomEditId">
+            <div class="modal-grid">
+                <div class="field span-2"><label for="roomHotelId">Khách sạn</label><select id="roomHotelId"></select></div>
+                <div class="field"><label for="roomId">Mã phòng</label><input id="roomId" placeholder="VD: R103"></div>
+                <div class="field"><label for="roomType">Loại phòng</label><input id="roomType" list="roomTypeList" placeholder="VD: Deluxe"></div>
+                <div class="field"><label for="roomPrice">Giá / đêm (VND)</label><input type="number" id="roomPrice" min="0" step="10000" placeholder="VD: 1800000"></div>
+                <div class="field"><label for="roomMaxGuest">Sức chứa (khách)</label><input type="number" id="roomMaxGuest" min="1" value="2"></div>
+                <div class="field span-2">
+                    <label for="roomImageUrl">Ảnh phòng</label>
+                    <div class="upload-row">
+                        <input type="file" id="roomImageFile" accept="image/*" aria-label="Chọn file ảnh phòng">
+                        <button type="button" class="btn btn-soft btn-sm" onclick="uploadImage('roomImageFile','roomImageUrl','room')"><i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i> Tải ảnh lên</button>
+                    </div>
+                    <input type="text" id="roomImageUrl" placeholder="URL ảnh phòng (có thể để trống)" oninput="setImagePreview('roomImageUrl', this.value.trim())">
+                    <img id="roomImageUrlPreview" class="img-preview" alt="Xem trước ảnh phòng">
+                </div>
+            </div>
+            <datalist id="roomTypeList"><option value="Standard"><option value="Superior"><option value="Deluxe"><option value="Suite"><option value="Family"></datalist>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-ghost" onclick="closeRoomModal()">Hủy</button>
+                <button type="button" class="btn btn-primary" onclick="saveRoom()">Lưu phòng</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="/js/ui.js?v=11"></script>
+    <script src="/js/auth.js?v=11"></script>
+    <script src="/js/admin.js?v=11"></script>
+</body>
+
+</html>

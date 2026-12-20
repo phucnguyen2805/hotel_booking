@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Booking - Đặt phòng khách sạn</title>
+    <meta name="description" content="Hotel Booking: tìm khách sạn theo thành phố, xem phòng còn trống và đặt phòng trực tuyến.">
+    <meta property="og:title" content="Hotel Booking - Đặt phòng khách sạn">
+    <meta property="og:description" content="Tìm kiếm và đặt phòng khách sạn dễ dàng, minh bạch.">
+    <meta name="theme-color" content="#0f766e">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preload" as="image" href="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1600&q=75">
+    <link rel="stylesheet" href="/css/style.css?v=11">
+    <link rel="stylesheet" href="/css/about.css?v=11">
+</head>
+
+<body>
+    <header class="site-header" data-nav="home"></header>
+
+    <main id="main">
+        <div class="container">
+            <section class="hero" aria-labelledby="heroTitle">
+                <span class="hero-badge" id="heroBadge" hidden><i class="fa-solid fa-hotel" aria-hidden="true"></i> <span id="heroBadgeText"></span></span>
+                <div class="hero-copy">
+                    <span class="eyebrow pill hero-eyebrow">Khám phá Việt Nam</span>
+                    <h1 id="heroTitle">Mỗi chuyến đi,<br>một trải nghiệm<br>đáng nhớ.</h1>
+                    <p>Khám phá khách sạn tuyệt vời và tận hưởng kỳ nghỉ trọn vẹn theo cách của riêng bạn.</p>
+                </div>
+            </section>
+
+            <form class="search-panel home-search" id="homeSearch" role="search" aria-label="Tìm khách sạn">
+                <div class="field">
+                    <label for="homeCity">Điểm đến</label>
+                    <div class="control">
+                        <i class="fa-solid fa-location-dot lead" aria-hidden="true"></i>
+                        <input id="homeCity" class="input" list="cityList" placeholder="Chọn thành phố" autocomplete="off">
+                    </div>
+                    <datalist id="cityList"></datalist>
+                </div>
+                <div class="field">
+                    <label for="homeCheckIn">Ngày nhận phòng</label>
+                    <div class="control">
+                        <input id="homeCheckIn" class="input" type="date">
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="homeCheckOut">Ngày trả phòng</label>
+                    <div class="control">
+                        <input id="homeCheckOut" class="input" type="date">
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="homeStars">Hạng sao</label>
+                    <div class="control">
+                        <i class="fa-regular fa-star lead" aria-hidden="true"></i>
+                        <select id="homeStars" class="input">
+                            <option value="">Tất cả hạng sao</option>
+                            <option value="5">5 sao</option>
+                            <option value="4">Từ 4 sao</option>
+                            <option value="3">Từ 3 sao</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary search-submit"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Tìm kiếm</button>
+            </form>
+
+            <ul class="feature-row" aria-label="Điểm nổi bật">
+                <li><span class="feature-icon" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></span>
+                    <div><strong>Đặt phòng an tâm</strong><span>Mỗi đêm được giữ chỗ, không đặt trùng</span></div>
+                </li>
+                <li><span class="feature-icon" aria-hidden="true"><i class="fa-solid fa-receipt"></i></span>
+                    <div><strong>Giá minh bạch</strong><span>Tổng tiền do hệ thống tính theo giá phòng</span></div>
+                </li>
+                <li><span class="feature-icon" aria-hidden="true"><i class="fa-solid fa-bolt"></i></span>
+                    <div><strong>Xác nhận nhanh</strong><span>Booking được xác nhận ngay khi đặt</span></div>
+                </li>
+                <li><span class="feature-icon" aria-hidden="true"><i class="fa-regular fa-calendar-check"></i></span>
+                    <div><strong>Quản lý dễ dàng</strong><span>Thanh toán, hủy, đánh giá trong tài khoản</span></div>
+                </li>
+            </ul>
+
+            <section class="home-section" aria-labelledby="featuredTitle">
+                <div class="section-head">
+                    <div>
+                        <span class="eyebrow">Được đặt nhiều nhất</span>
+                        <h2 class="section-title" id="featuredTitle">Khách sạn nổi bật</h2>
+                    </div>
+                    <a class="link-arrow" href="/search.html">Xem tất cả <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </div>
+                <div id="featuredHotels" class="hotel-grid" aria-live="polite"></div>
+            </section>
+
+            <a class="cta-band reveal" href="/search.html">
+                <span><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Khám phá những kỳ nghỉ đáng nhớ với Hotel Booking</span>
+                <span class="cta-link">Tìm khách sạn <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+            </a>
+        </div>
+    </main>
+
+    <footer class="site-footer"></footer>
+
+    <script src="/js/ui.js?v=11"></script>
+    <script src="/js/auth.js?v=11"></script>
+    <script src="/js/home.js?v=11"></script>
+</body>
+
+</html>

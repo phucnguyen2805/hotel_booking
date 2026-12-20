@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đặt phòng thành công - Hotel Booking</title>
+    <meta name="description" content="Xác nhận đặt phòng khách sạn thành công trên Hotel Booking.">
+    <meta name="theme-color" content="#0f766e">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css?v=11">
+    <link rel="stylesheet" href="/css/booking.css?v=11">
+</head>
+
+<body>
+    <header class="site-header" data-nav="hotels"></header>
+
+    <main id="main" class="page">
+        <div class="container">
+            <section class="result-wrap" aria-labelledby="successTitle">
+                <div class="result-card">
+                    <div class="result-icon" aria-hidden="true"><i class="fa-solid fa-check"></i></div>
+                    <h1 id="successTitle">Đặt phòng thành công!</h1>
+                    <p>Cảm ơn bạn đã lựa chọn Hotel Booking. Thông tin đặt phòng đã được ghi nhận, bạn có thể theo dõi trạng thái trong tài khoản.</p>
+
+                    <div class="result-details" id="successDetails">
+                        <div class="row"><span>Mã booking</span><strong id="sBookingId">--</strong></div>
+                        <div class="row"><span>Khách sạn</span><strong id="sHotelId">--</strong></div>
+                        <div class="row"><span>Phòng</span><strong id="sRoomId">--</strong></div>
+                        <div class="row"><span>Nhận phòng</span><strong id="sCheckIn">--</strong></div>
+                        <div class="row"><span>Trả phòng</span><strong id="sCheckOut">--</strong></div>
+                        <div class="row"><span>Số khách</span><strong id="sGuests">--</strong></div>
+                        <div class="row"><span>Tổng tiền</span><strong id="sTotal">--</strong></div>
+                    </div>
+
+                    <div class="result-actions">
+                        <a class="btn btn-primary" id="payNowLink" href="/user.html?tab=history">Thanh toán ngay</a>
+                        <a class="btn btn-outline" href="/user.html?tab=history">Xem lịch sử đặt phòng</a>
+                        <a class="btn btn-ghost" href="/about.html">Quay về trang chủ</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer"></footer>
+
+    <script src="/js/ui.js?v=11"></script>
+    <script src="/js/auth.js?v=11"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", async function () {
+            const p = new URLSearchParams(location.search);
+            const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v || "--"; };
+            const bookingId = p.get("bookingId");
+            const hotelId = p.get("hotelId");
+            set("sBookingId", bookingId);
+            set("sHotelId", hotelId);
+            set("sRoomId", p.get("roomId"));
+            set("sCheckIn", p.get("checkIn") ? formatDateVN(p.get("checkIn")) : "");
+            set("sCheckOut", p.get("checkOut") ? formatDateVN(p.get("checkOut")) : "");
+            set("sGuests", p.get("guests") ? p.get("guests") + " khách" : "");
+            const total = p.get("total");
+            set("sTotal", total ? formatVnd(total) : "");
+
+            if (bookingId) {
+                document.getElementById("payNowLink").href = "/payment.html?bookingId=" + encodeURIComponent(bookingId);
+            } else {
+                document.getElementById("payNowLink").hidden = true;
+            }
+
+            if (hotelId) {
+                try {
+                    const res = await fetch(`/hotels/${encodeURIComponent(hotelId)}`);
+                    if (res.ok) {
+                        const hotel = await res.json();
+                        if (hotel.name) set("sHotelId", `${hotel.name} (${hotelId})`);
+                    }
+                } catch (e) {
+                    /* giữ mã khách sạn nếu không tải được tên */
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
